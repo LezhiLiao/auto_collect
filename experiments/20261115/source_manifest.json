@@ -1,0 +1,122 @@
+[
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/register_marker_board.py",
+    "archived": "experiments/20261115/multiview/register_marker_board.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/review_support.py",
+    "archived": "experiments/20261115/multiview/review_support.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/fuse_scene.py",
+    "archived": "experiments/20261115/multiview/fuse_scene.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/align_reconstruction.py",
+    "archived": "experiments/20261115/multiview/align_reconstruction.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/run_da3.py",
+    "archived": "experiments/20261115/multiview/run_da3.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/refine_support.py",
+    "archived": "experiments/20261115/multiview/refine_support.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/check_board_order.py",
+    "archived": "experiments/20261115/multiview/check_board_order.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/triangulate_support.py",
+    "archived": "experiments/20261115/multiview/triangulate_support.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/build_current_scene.py",
+    "archived": "experiments/20261115/multiview/build_current_scene.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/detect_boards.py",
+    "archived": "experiments/20261115/multiview/detect_boards.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/segment_video.py",
+    "archived": "experiments/20261115/multiview/segment_video.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/calibrate_video.py",
+    "archived": "experiments/20261115/multiview/calibrate_video.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/planning/final_audit.py",
+    "archived": "experiments/20261115/planning/final_audit.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/planning/diagnose_entry.py",
+    "archived": "experiments/20261115/planning/diagnose_entry.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/planning/audit_live_geometry.py",
+    "archived": "experiments/20261115/planning/audit_live_geometry.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/planning/plan_video.py",
+    "archived": "experiments/20261115/planning/plan_video.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/planning/check_live_entry.py",
+    "archived": "experiments/20261115/planning/check_live_entry.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/planning/diagnose_lift.py",
+    "archived": "experiments/20261115/planning/diagnose_lift.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/review_support.py",
+    "archived": "experiments/20261115/replan_2f85/review_support.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/replan.py",
+    "archived": "experiments/20261115/replan_2f85/replan.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/build_staged_route.py",
+    "archived": "experiments/20261115/replan_2f85/build_staged_route.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/report.py",
+    "archived": "experiments/20261115/replan_2f85/report.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/refine_support.py",
+    "archived": "experiments/20261115/replan_2f85/refine_support.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/gripper_model.py",
+    "archived": "experiments/20261115/replan_2f85/gripper_model.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/check_model.py",
+    "archived": "experiments/20261115/replan_2f85/check_model.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/planning_utils.py",
+    "archived": "experiments/20261115/replan_2f85/planning_utils.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/video_multiview/replan_2f85/audit_gripper_fit.py",
+    "archived": "experiments/20261115/replan_2f85/audit_gripper_fit.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/capture_dense_20261115_141137_utc/test_dense_settle.py",
+    "archived": "experiments/20261115/capture/test_dense_settle.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/capture_dense_20261115_141137_utc/run_dense_scan.py",
+    "archived": "experiments/20261115/capture/run_dense_scan.py"
+  },
+  {
+    "original": "/data/user/TwinAligner/project/auto_collect/demo/261115/capture_dense_20261115_141137_utc/build_dense_scan.py",
+    "archived": "experiments/20261115/capture/build_dense_scan.py"
+  }
+]
