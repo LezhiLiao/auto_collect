@@ -31,8 +31,8 @@
   },
   {
     "path": "configs/green_button.usda",
-    "sha256": "cc8a1563360bdbbc760f7949274889e23e89113247f05caf0b69e87b51747c17",
-    "bytes": 738
+    "sha256": "e907c9497ba0d440208be13e3fc4dc8005acc4e159d498b518d61f5c9e19b3d4",
+    "bytes": 737
   },
   {
     "path": "configs/scan_profile.json",
@@ -51,8 +51,8 @@
   },
   {
     "path": "configs/yellow_cube.usda",
-    "sha256": "ccd0960f63e96ad79fdb52efa70acda3be28566eecf4fcc3f1c587530436ebd0",
-    "bytes": 695
+    "sha256": "775c8ae647cdf498cb92de582c5423be54d6f816ac26b8ba2ac48508b1274043",
+    "bytes": 694
   },
   {
     "path": "docs/EXPERIMENTS.md",
