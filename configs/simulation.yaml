@@ -1,0 +1,232 @@
+experiment_name: place_cube_shadow_simple_20261110
+assets:
+  scene_usd: /data/user/TwinAligner/demo/auto_recons/outputs/20261016/base_scene.usd
+  scene_alignment_preset: robot_base_20261016
+  robot_usd: /data/user/TwinAligner/project/auto_collect/env/assets/robot/robot.usda
+  cube_usd: /data/user/TwinAligner/project/auto_collect/configs/yellow_cube.usda
+  plate_usd: /data/user/TwinAligner/project/auto_collect/configs/green_button.usda
+  distractor_assets_root: ''
+frames:
+  robot_base: base_link
+  control_body: wrist_3_link
+  command_frame: robot_base
+  wrist_camera_parent: wrist_3_link
+objects:
+  cube_nominal_xy_base_m:
+  - 0.08
+  - -0.52
+  plate_nominal_xy_base_m:
+  - -0.08
+  - -0.48
+  xy_half_range_m: 0
+  y_randomization_offset_range_m:
+  - 0
+  - 0
+  minimum_cube_plate_center_distance_m: 0.1
+  spawn_z_gap_m: 0.001
+  cube_height_m: 0.0520790871232748
+  cube_half_extent_xy_m: 0.029
+  plate_inner_radius_m: 0.055
+  plate_rim_height_m: 0.011
+  plate_kinematic: true
+trajectory:
+  initial_wrist_position_base_m:
+  - 0.05999
+  - -0.48
+  - 0.35999
+  wrist_quaternion_base_wxyz:
+  - 0.0
+  - 0.0
+  - -1.0
+  - 0.0
+  grasp_point_offset_from_wrist_z_m: 0.16
+  approach_height_m: 0.08
+  grasp_center_z_offset_m: 0.0
+  lift_height_m: 0.1
+  plate_approach_height_m: 0.1
+  release_height_above_plate_m: 0.035
+  retreat_height_m: 0.1
+success:
+  cube_center_margin_m: 0.005
+  maximum_cube_bottom_above_plate_m: 0.035
+  minimum_gripper_clearance_m: 0.015
+  require_gripper_open: true
+  latch_success: false
+control:
+  steps_per_phase: 22
+  hold_steps: 8
+  settle_steps: 8
+  motion_substeps: 1
+  hold_sim_steps: 2
+  direct_ik_waypoints: false
+  lock_arm_state_during_stationary_gripper_phases: false
+  waypoint_ik_iters: 20
+  waypoint_ik_settle_steps: 1
+  maximum_recorded_cartesian_step_m: 0.03
+  gripper_open_command: 0.0
+  gripper_close_command: 0.8
+  gripper_close_steps: 40
+  gripper_open_steps: 32
+  gripper_post_close_hold_steps: 12
+  gripper_post_open_hold_steps: 12
+  gripper_max_command_delta_per_step: 0.025
+  grasp_contact_offset_m: 0.003
+  cube_ccd_enabled: true
+  keep_cube_kinematic_until_grasp: true
+  grasp_assist_enabled: false
+  grasp_assist_attach_command: 0.0001
+  grasp_assist_max_distance_m: 0.1
+  reset_tcp_position_tolerance_m: 0.002
+  reset_max_attempts: 3
+  reset_arm_joint_position_rad:
+  - -1.7249979
+  - -1.5832455
+  - 1.9157504
+  - -1.9000735
+  - -1.5705248
+  - -3.297247
+distractors:
+  enabled: false
+  min_count: 4
+  max_count: 4
+  excluded_name_keywords:
+  - cabinet
+  - desk
+  - box
+  min_center_distance_m: 0.09
+  max_center_distance_m: 0.15
+  overlap_clearance_m: 0.015
+  spawn_z_gap_m: 0.0
+  placement_attempts_per_asset: 12
+  fallback_max_center_distance_m: 0.24
+  fallback_attempts_per_slot: 16
+  kinematic: true
+  freeze_after_settle: true
+  settle_seconds: 0.0
+  simulation_hz: 60
+  max_footprint_m: 0.18
+  max_height_m: 0.25
+  randomize_orientation: false
+physics:
+  table_dynamic_friction: 1.0
+  table_plane_abcd:
+  - -0.0021541191206862795
+  - 0.019461797597631832
+  - 0.9998082807244011
+  - 0.014091740603356752
+  table_static_friction: 1.0
+recording:
+  fps: 30
+  hdf5_compression: gzip
+  height: 360
+  output_dir: /tmp/auto_collect_probe_20261114
+  render_scale: 1
+  save_debug_video: false
+  save_debugcam2: false
+  save_failures: false
+  save_png: false
+  save_video: true
+  video_frame_stride: 1
+  width: 640
+  start_phase: above_cube
+cameras:
+- extrinsic_matrix:
+  - - -0.028420360475434538
+    - 0.6238996327635264
+    - -0.7809875359747959
+    - 0.3145243597685278
+  - - 0.9995839941341573
+    - 0.013899566268515797
+    - -0.025271342037019424
+    - -0.469683261312491
+  - - -0.004911393005171321
+    - -0.7813808612290706
+    - -0.6240351175404032
+    - 0.15455456632036707
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  frame: robot_base
+  name: overview
+  source: legacy_overview
+- extrinsic_matrix:
+  - - 0.9999657593
+    - 0.002319374
+    - 0.007943595
+    - -0.001389774
+  - - -0.0059329809
+    - 0.8701193998
+    - 0.4928052656
+    - -0.0781593694
+  - - -0.0057688764
+    - -0.4928355208
+    - 0.8701033671
+    - 0.05504788
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  frame: wrist_3_link
+  name: wrist
+  source: legacy_wrist
+randomization:
+  enabled: false
+  parameters:
+    mode: full
+    robot_position_world_xyz_m:
+    - -0.01
+    - 0.01
+    robot_base_pose_randomization: false
+    camera_position_parent_xyz_m:
+    - -0.001
+    - 0.001
+    camera_optical_axis_tilt_max_deg: 0.2
+    camera_pose_randomization: false
+    object_randomization: false
+    object_reflectivity:
+    - 0.2
+    - 0.8
+    object_roughness:
+    - 0.25
+    - 0.65
+    lighting_randomization: false
+    three_point_key_intensity:
+    - 120000.0
+    - 200000.0
+    three_point_fill_intensity:
+    - 50000.0
+    - 95000.0
+    three_point_rim_intensity:
+    - 85000.0
+    - 145000.0
+    three_point_back_intensity:
+    - 1200.0
+    - 2400.0
+    area_light_probability: 0.6666666666666666
+    area_light_intensity:
+    - 35000.0
+    - 135000.0
+    area_mode_dome_intensity:
+    - 40.0
+    - 180.0
+    three_point_dome_intensity:
+    - 60.0
+    - 270.0
+    white_light_probability: 0.75
+runtime:
+  table_visual_backing_enabled: false
+  backend: modular
+  player: scripted
+  episodes: 5
+  max_attempts: 100
+  seed: 3000000
+  seed_stride: 1
+  headless: true
+  renderer: RayTracedLighting
+  warmup_steps: 72
+  max_steps: 1024
+  legacy_script: /data/user/TwinAligner/project/auto_collect/env/vendor/legacy_components.py
+  gaussian_render_quality: dlaa
+  act_release_radial_tolerance_m: 0.01
+  initial_visibility_margin_px: -1

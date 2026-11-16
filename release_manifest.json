@@ -126,8 +126,8 @@
   },
   {
     "path": "experiments/20261115/calibration/screen_offcenter.py",
-    "sha256": "063cb64806e64fd9ce96124c5c1e45015c12e69ef764e947fadb45952fb13aa8",
-    "bytes": 6004
+    "sha256": "d24bec56351570827bdf1cc635239ac58a789648d0512d1dbe40ecf22cdf13a8",
+    "bytes": 6003
   },
   {
     "path": "experiments/20261115/calibration/solve_fresh_handeye.py",

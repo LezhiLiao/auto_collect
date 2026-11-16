@@ -1,0 +1,22 @@
+{
+  "assets/robot/robot.usda": {
+    "source_sha256": "512c6344b5589976567dabbd519a3b80e4fe7d20d6d878dd2379b125089209c5",
+    "copy_sha256": "512c6344b5589976567dabbd519a3b80e4fe7d20d6d878dd2379b125089209c5",
+    "equal": true
+  },
+  "assets/robot/uwlab_ur5e_robotiq_v2.usd": {
+    "source_sha256": "9c68b15e87a009cfc3f1ca9c4f9b1376e90f29b1801bfdecb5caae2e4091650c",
+    "copy_sha256": "9c68b15e87a009cfc3f1ca9c4f9b1376e90f29b1801bfdecb5caae2e4091650c",
+    "equal": true
+  },
+  "configs/collect_large_step_100.yaml": {
+    "source_sha256": "742e8e232b9755327e4bda6191c7e6557fe2223a1f4bc7cc7842d5fff640c1f3",
+    "copy_sha256": "742e8e232b9755327e4bda6191c7e6557fe2223a1f4bc7cc7842d5fff640c1f3",
+    "equal": true
+  },
+  "vendor/legacy_components.py": {
+    "source_sha256": "e44e90eed180aaada17446e41893fd79b6926ccba929161950927da14c98cacf",
+    "copy_sha256": "e44e90eed180aaada17446e41893fd79b6926ccba929161950927da14c98cacf",
+    "equal": true
+  }
+}

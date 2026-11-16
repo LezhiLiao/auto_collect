@@ -31,7 +31,7 @@ def geoms(q):
    out.append((idx,b.get('name'),points,radius))
   b=b.find('body')
  tcp=fk(q)@offset;center=tcp[:3,3]+tcp[:3,:3]@np.array([0,0,.10])
- 
+
  for name,zlo,zhi,radius in [('assumed_gripper_body',.02,.09,.055),('assumed_open_fingers',.10,.19,.085)]:
   points=tcp[:3,3]+np.linspace(zlo,zhi,12)[:,None]*tcp[:3,2]
   out.append((7,name,points,radius))

@@ -1,0 +1,106 @@
+{
+  "robot": "ur5e",
+  "control_frame": "wrist_3_link",
+  "calibration_source": "copied task camera config; simulation ground truth, not freshly estimated",
+  "T_control_camera": [
+    [
+      0.9999657593,
+      0.002319374,
+      0.007943595,
+      -0.001389774
+    ],
+    [
+      -0.0059329809,
+      0.8701193998,
+      0.4928052656,
+      -0.0781593694
+    ],
+    [
+      -0.0057688764,
+      -0.4928355208,
+      0.8701033671,
+      0.05504788
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "azimuth_step_deg": 30,
+  "roll_deg": [
+    -20,
+    0,
+    20
+  ],
+  "targets": [
+    {
+      "name": "yellow_cube",
+      "phase": "objects",
+      "center_base_m": [
+        0.08,
+        -0.52,
+        0.020447774723383633
+      ],
+      "distance_m": 0.25,
+      "elevations_deg": [
+        25,
+        45,
+        65,
+        85
+      ]
+    },
+    {
+      "name": "green_button",
+      "phase": "objects",
+      "center_base_m": [
+        -0.08000000000000002,
+        -0.48,
+        0.013362538863728846
+      ],
+      "distance_m": 0.25,
+      "elevations_deg": [
+        25,
+        45,
+        65,
+        85
+      ]
+    },
+    {
+      "name": "work_surface",
+      "phase": "background",
+      "center_base_m": [
+        0,
+        -0.48,
+        -0.03
+      ],
+      "distance_m": 0.42,
+      "elevations_deg": [
+        35,
+        60,
+        85
+      ]
+    },
+    {
+      "name": "base_box",
+      "phase": "background",
+      "center_base_m": [
+        0,
+        -0.1,
+        -0.08
+      ],
+      "distance_m": 0.45,
+      "elevations_deg": [
+        35,
+        60
+      ]
+    }
+  ],
+  "layout_source": "metric existing environment; approximate semantic match to 图片1.png; not image pose estimation",
+  "limitations": [
+    "undersides excluded",
+    "no automatic rescan",
+    "unseen geometry must be measured before hardware execution"
+  ]
+}

@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset"
+{
+    def Xform "Body" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 0.1
+        bool physics:rigidBodyEnabled = 1
+
+        def Xform "Reconstruction" (
+            delete apiSchemas = ["PhysicsRigidBodyAPI"]
+            prepend references = @/data/user/TwinAligner/demo/auto_recons/outputs/20261025_objects_quality_candidate/green_button/green_button.usd@
+        )
+        {
+            double3 xformOp:translate = (-0.0005012825131416321, 0.00007682852447032928, 0.018521392717957497)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+
