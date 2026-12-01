@@ -1,0 +1,32 @@
+{
+  "parent_frame": "wrist_3_link",
+  "child_frame": "wrist_color_optical",
+  "transform_convention": "T_parent_camera maps optical camera into wrist_3_link",
+  "T_parent_camera": [
+    [
+      0.9999657593,
+      0.002319374,
+      0.007943595,
+      -0.001389774
+    ],
+    [
+      -0.0059329809,
+      0.8701193998,
+      0.4928052656,
+      -0.0781593694
+    ],
+    [
+      -0.0057688764,
+      -0.4928355208,
+      0.8701033671,
+      0.05504788
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source": "user-provided same-as-real profile from place_cube_11_23_robust210"
+}

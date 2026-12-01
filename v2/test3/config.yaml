@@ -1,0 +1,64 @@
+scene: inputs/scene_background.json
+handeye: inputs/handeye.json
+hardware_execution: false
+scene_stage: objects_removed
+objective: prioritize_operation_background_then_observed_surroundings
+cables:
+  operator_guarantees_clearance: true
+  planning_policy: exclude_cable_unknown_volume
+  reminder_zh: 用户须保证整条轨迹中的线缆不会碰撞、缠绕或被拉紧；若无法保证，应将线缆加入障碍模型。
+  source: explicit user assurance in current task
+  combined_tool_proxy: Retain supplied d415_and_cable collider because camera/cable
+    geometry is not separated in source; exclude scene cable_unknown only.
+constraints:
+  minimum_model_clearance_m: 0.008
+  edge_joint_step_rad: 0.025
+  live_start_state_available: false
+  joint_command_mapping_to_real_controller: not_validated
+sampling:
+  roll_deg:
+  - 0
+  - 180
+  - 90
+  - 270
+  focus_distances_m:
+  - 0.28
+  - 0.4
+  - 0.55
+  secondary_distances_m:
+  - 0.4
+  - 0.55
+  focus_elevations_deg:
+  - 35
+  - 55
+  - 75
+  secondary_elevations_deg:
+  - 35
+  - 65
+  azimuth_step_deg: 45
+selection:
+  max_surface_views: 480
+  max_context_views: 24
+  focus_weight: 5
+  secondary_weight: 1
+  focus_direction_bins: 6
+  secondary_direction_bins: 3
+  context_min_known_surface_samples: 6
+  target_capture_views: 500
+  retain_overlapping_views: true
+  budget_source: 'explicit user request: background 500 images'
+  region_capture_targets:
+    operation_area: 325
+    observed_table: 45
+    wood_table: 50
+    robot_bench: 40
+    camera_fixture: 12
+    table_bracket: 8
+    peripheral_context: 20
+context:
+  geometry: photo direction hints, depth unresolved; not counted as measured surface
+    coverage
+  include:
+  - rear-left covered object / possible box
+  - rear drape
+  - right peripheral background

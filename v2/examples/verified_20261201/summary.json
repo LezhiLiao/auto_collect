@@ -1,0 +1,119 @@
+{
+  "status": "verified_offline_plans_not_captured_images",
+  "hardware_execution": false,
+  "plans": {
+    "objects": {
+      "status": "offline_connected_preview",
+      "candidate_view_groups": 2160,
+      "feasible_view_groups": 1780,
+      "selected_before_connection": 490,
+      "planned_capture_views": 490,
+      "unconnected": 0,
+      "path_configuration_samples": 12665,
+      "camera_path_length_m": 78.73488916356476,
+      "connections": {
+        "checked_2opt": 166,
+        "joint_linear": 313,
+        "high_view_portal": 4,
+        "rrt_connect": 6
+      },
+      "camera_height_above_table_m": [
+        0.06032342858952585,
+        1.1150616404742675
+      ],
+      "capture_camera_height_above_table_m": [
+        0.0649192875778479,
+        0.3602308342807408
+      ],
+      "elapsed_s": 17.36289954185486
+    },
+    "background": {
+      "status": "offline_connected_background_preview",
+      "candidate_view_groups": 998,
+      "feasible_view_groups": 756,
+      "selected_before_connection": 500,
+      "planned_capture_views": 500,
+      "unconnected": 0,
+      "path_configuration_samples": 16140,
+      "camera_path_length_m": 98.33258936256448,
+      "connections": {
+        "checked_2opt": 202,
+        "joint_linear": 290,
+        "replacement_insert": 4,
+        "rrt_connect": 2,
+        "high_view_portal": 1
+      },
+      "camera_height_above_table_m": [
+        0.09791859636936226,
+        1.0905850042741498
+      ],
+      "capture_camera_height_above_table_m": [
+        0.16026221979533817,
+        0.643497541649065
+      ],
+      "capture_priority_counts": {
+        "peripheral_context": 20,
+        "operation_area": 325,
+        "wood_table": 50,
+        "observed_table": 45,
+        "camera_fixture": 12,
+        "table_bracket": 8,
+        "robot_bench": 40
+      },
+      "elapsed_s": 34.972145795822144
+    }
+  },
+  "ik_validation": {
+    "objects": {
+      "plan_sha256": "54dd8c5696e0929b17d78869624b3661f83b0d346f82a38d54576ae81368971c",
+      "capture_poses": 490,
+      "independent_ik_passed": 490,
+      "independent_ik_failed": 0,
+      "dense_path_samples": 12665,
+      "nominal_collision_or_limit_failures": 0,
+      "max_inverse_position_error_m": 2.522361689281745e-10,
+      "max_inverse_orientation_error_deg": 2.2704657130762896e-07
+    },
+    "background": {
+      "plan_sha256": "eb2d0c578f2db54bc1d8a87d1ff381800d3cd1df098958fd8747aa14cc42d300",
+      "capture_poses": 500,
+      "independent_ik_passed": 500,
+      "independent_ik_failed": 0,
+      "dense_path_samples": 16140,
+      "nominal_collision_or_limit_failures": 0,
+      "max_inverse_position_error_m": 1.3855332835019287e-10,
+      "max_inverse_orientation_error_deg": 1.4511600722401892e-07
+    }
+  },
+  "background_replaced_proposals": [
+    {
+      "view_id": 147,
+      "target": "operation_area",
+      "azimuth_deg": 90,
+      "elevation_deg": 35,
+      "reason": "no_checked_connection_found"
+    },
+    {
+      "view_id": 61,
+      "target": "operation_area",
+      "azimuth_deg": 90,
+      "elevation_deg": 35,
+      "reason": "no_checked_connection_found"
+    },
+    {
+      "view_id": 577,
+      "target": "robot_bench",
+      "azimuth_deg": 45,
+      "elevation_deg": 65,
+      "reason": "no_checked_connection_found"
+    },
+    {
+      "view_id": 568,
+      "target": "robot_bench",
+      "azimuth_deg": 0,
+      "elevation_deg": 35,
+      "reason": "no_checked_connection_found"
+    }
+  ],
+  "scope": "nominal coarse scene; no live-start connection or validated controller joint mapping"
+}

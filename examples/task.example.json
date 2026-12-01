@@ -1,27 +1,17 @@
 {
-  "global_image": "/server/data/global_scene.jpg",
-  "prompt": "重建桌面上的方块、盘子和金属半球；重点覆盖物体及周围桌面，避开支架与线缆，兼顾低位侧视与俯视。",
-  "global_video": "/server/data/global_scene.mp4",
-  "board": {
-    "inner_corners": [
-      11,
-      8
-    ],
-    "square_size_m": 0.01
-  },
-  "handeye": "/server/calibration/handeye.json",
-  "scene_registration": "/server/calibration/current_scene.json",
-  "robot_profile": "/server/profiles/robot_tool_camera.json",
-  "metric_scene": "/server/scene/metric_scene.json",
-  "live_state": "must_read_from_current_robot",
-  "storage": {
-    "output_directory": "/server/data/auto_collect/new_run",
-    "local_buffer": "/dev/shm/new_run",
-    "ssh_control_path": "/dev/shm/auto_collect_ssh"
-  },
-  "capture": {
-    "intermediate_stops_per_leg": 2,
-    "capture_only_when_stationary": true
-  },
+  "config": "../v2/config.example.yaml",
+  "global_views": [
+    {
+      "image": "/server/data/current/view_along_x.jpg",
+      "look_direction_base": "+X"
+    },
+    {
+      "image": "/server/data/current/view_along_y.jpg",
+      "look_direction_base": "+Y"
+    }
+  ],
+  "optional_task_preference": "优先工作区，覆盖物体高低近拍及其他已观测背景",
+  "background_target_capture_views": 500,
+  "workflow_contract": "../v2/WORKFLOW.md",
   "real_execution_ready": false
 }

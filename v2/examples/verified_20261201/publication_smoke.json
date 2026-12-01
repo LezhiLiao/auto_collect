@@ -1,0 +1,21 @@
+{
+  "purpose": "Publication path/import smoke check against existing verified offline plans; no hardware accessed",
+  "phases": {
+    "test2": {
+      "sampled_capture_count": 32,
+      "nominal_collision_limit_checks_passed": true,
+      "camera_fk_max_abs_matrix_error": 0.0,
+      "ik_roundtrip_max_translation_error_m": 0.0008426484810767817,
+      "source_plan_sha256": "54dd8c5696e0929b17d78869624b3661f83b0d346f82a38d54576ae81368971c",
+      "input_model_sha256": "56fc480b49449323dacda99fbe22fc97c85539efa91404b9f8305b3a66db9c4e"
+    },
+    "test3": {
+      "sampled_capture_count": 32,
+      "nominal_collision_limit_checks_passed": true,
+      "camera_fk_max_abs_matrix_error": 0.0,
+      "ik_roundtrip_max_translation_error_m": 0.0008884442206220451,
+      "source_plan_sha256": "eb2d0c578f2db54bc1d8a87d1ff381800d3cd1df098958fd8747aa14cc42d300",
+      "input_model_sha256": "030673f9d83416fde3245c63a36a2f7cb97d51a517a3cf4454b86642baee4f7f"
+    }
+  }
+}

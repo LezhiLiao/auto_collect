@@ -1,3 +1,5 @@
+> 最新四步流程与2026-12-01离线规划见 [v2](../v2/README.md)；本文保留2026-11-15的历史执行/标定来源。
+
 # 2026-11-15 实验源码与复现边界
 
 服务器原始根目录：`/data/user/TwinAligner/project/auto_collect/demo/261115`。原始 RGB-D、视频、点云、轨迹和模型权重不发布到 Git；代码来源见 `experiments/20261115/source_manifest.json`。

@@ -31,4 +31,4 @@ python scripts/audit_scan.py outputs/sample_data_20261114/background
 
 试采默认只筛选俯仰≥60°、方位间隔60°、roll=0的子集。`--min-elevation 25 --azimuth-step 30 --all-rolls --max-views 100` 可检查更密、更低角度的候选；此扩展参数组合尚未完成实测，不能把默认试采当成完整资产覆盖。
 
-已验证样例：[`outputs/sample_data_20261114`](outputs/sample_data_20261114)，12组物体、4组工作板背景、7组背景参考。`preview.jpg` 为抽样预览，`result.json` 列出限制，`motion_report.json`/`coverage_report.json` 提供证据。箱体路线曾触发未停稳中止，默认完整扫描仍可能中止；以上分阶段命令对应实际跑通的子集。所有目录为仿真试采，不能作为一次拍全或真机安全验收。
+已验证样例：`outputs/sample_data_20261114`（原始输出留在服务器，不随Git分发），12组物体、4组工作板背景、7组背景参考。`preview.jpg` 为抽样预览，`result.json` 列出限制，`motion_report.json`/`coverage_report.json` 提供证据。箱体路线曾触发未停稳中止，默认完整扫描仍可能中止；以上分阶段命令对应实际跑通的子集。所有目录为仿真试采，不能作为一次拍全或真机安全验收。

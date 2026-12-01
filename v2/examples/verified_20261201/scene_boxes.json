@@ -1,0 +1,961 @@
+{
+  "schema_version": "test1.scene_boxes.v1",
+  "method": "agent visual semantics + color components + board-based provisional cameras + geometric fitting",
+  "status": "coarse_scene_for_review",
+  "hardware_execution": false,
+  "metric_scale": {
+    "source": "user square_size=20mm and marker_size=15mm; image-supported ChArUco arrangement",
+    "pattern_mismatch": true,
+    "accuracy": "uncertainty not a metrology guarantee"
+  },
+  "frame": {
+    "name": "estimated_robot_base",
+    "origin": "visually estimated mounting center",
+    "axes_source": "user +X/+Y labels, +Z above tabletop",
+    "T_base_board": [
+      [
+        -0.07032913741605322,
+        -0.9975238405323023,
+        0.0,
+        -0.35967782535820225
+      ],
+      [
+        0.9975238405323023,
+        -0.07032913741605322,
+        0.0,
+        -0.6314059628056216
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.036533647961761236
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "table_surface_z_m": 0.036533647961761236,
+    "origin_uncertainty_m": [
+      0.03,
+      0.03,
+      0.025
+    ],
+    "direction_fit_disagreement_deg": 0.6465301049446073
+  },
+  "regions": [
+    {
+      "id": "green_cube",
+      "label": "绿色方块",
+      "short_id": "O1",
+      "role": "object_candidate",
+      "center_m": [
+        -0.13909224684565957,
+        -0.624118531267157,
+        0.060057623574894886
+      ],
+      "size_m": [
+        0.0470479512262673,
+        0.0470479512262673,
+        0.0470479512262673
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#48b85a",
+      "confidence": "medium",
+      "center_uncertainty_m": [
+        0.035,
+        0.035,
+        0.025
+      ],
+      "size_uncertainty_m": [
+        0.012,
+        0.012,
+        0.015
+      ],
+      "sources": [
+        "along_x",
+        "along_y"
+      ],
+      "evidence": {
+        "kind": "box",
+        "params": [
+          -0.008244206767342704,
+          -0.22055189221795005,
+          0.0470479512262673
+        ],
+        "center_world": [
+          -0.008244206767342704,
+          -0.22055189221795005,
+          0.02352397561313365
+        ],
+        "size_world": [
+          0.0470479512262673,
+          0.0470479512262673,
+          0.0470479512262673
+        ],
+        "fit_rms_px": 25.745583624297456,
+        "bbox_observations": {
+          "x": [
+            3644.0,
+            3167.0,
+            3923.0,
+            3553.0
+          ],
+          "y": [
+            1945.0,
+            3200.0,
+            2236.0,
+            3558.0
+          ]
+        },
+        "inference": "agent-selected color components; equal-edge upright box silhouette fit; occluded bounds downweighted"
+      },
+      "static_scene": true
+    },
+    {
+      "id": "red_cube",
+      "label": "橙红方块",
+      "short_id": "O2",
+      "role": "object_candidate",
+      "center_m": [
+        -0.036147529741020375,
+        -0.6100544702721942,
+        0.06068347991405316
+      ],
+      "size_m": [
+        0.048299663904583845,
+        0.048299663904583845,
+        0.048299663904583845
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#ed6a45",
+      "confidence": "medium",
+      "center_uncertainty_m": [
+        0.035,
+        0.035,
+        0.025
+      ],
+      "size_uncertainty_m": [
+        0.012,
+        0.012,
+        0.015
+      ],
+      "sources": [
+        "along_x",
+        "along_y"
+      ],
+      "evidence": {
+        "kind": "box",
+        "params": [
+          -0.0014549837856757425,
+          -0.3242308150650236,
+          0.048299663904583845
+        ],
+        "center_world": [
+          -0.0014549837856757425,
+          -0.3242308150650236,
+          0.024149831952291922
+        ],
+        "size_world": [
+          0.048299663904583845,
+          0.048299663904583845,
+          0.048299663904583845
+        ],
+        "fit_rms_px": 42.75161441659374,
+        "bbox_observations": {
+          "x": [
+            3499.0,
+            2974.0,
+            3763.0,
+            3371.0
+          ],
+          "y": [
+            2460.0,
+            3152.0,
+            2704.0,
+            3506.0
+          ]
+        },
+        "inference": "agent-selected color components; equal-edge upright box silhouette fit; occluded bounds downweighted"
+      },
+      "static_scene": true
+    },
+    {
+      "id": "yellow_cube",
+      "label": "黄色方块",
+      "short_id": "O3",
+      "role": "object_candidate",
+      "center_m": [
+        0.10320048151327428,
+        -0.6088551680841221,
+        0.060720698591587074
+      ],
+      "size_m": [
+        0.04837410125965167,
+        0.04837410125965167,
+        0.04837410125965167
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#f2cf3c",
+      "confidence": "medium",
+      "center_uncertainty_m": [
+        0.035,
+        0.035,
+        0.025
+      ],
+      "size_uncertainty_m": [
+        0.012,
+        0.012,
+        0.015
+      ],
+      "sources": [
+        "along_x",
+        "along_y"
+      ],
+      "evidence": {
+        "kind": "box",
+        "params": [
+          -0.010058876693228405,
+          -0.46331812431033437,
+          0.04837410125965167
+        ],
+        "center_world": [
+          -0.010058876693228405,
+          -0.46331812431033437,
+          0.024187050629825835
+        ],
+        "size_world": [
+          0.04837410125965167,
+          0.04837410125965167,
+          0.04837410125965167
+        ],
+        "fit_rms_px": 11.515255977598068,
+        "bbox_observations": {
+          "x": [
+            3403.0,
+            2758.0,
+            3597.0,
+            3010.0
+          ],
+          "y": [
+            3100.0,
+            3130.0,
+            3371.0,
+            3482.0
+          ]
+        },
+        "inference": "agent-selected color components; equal-edge upright box silhouette fit; occluded bounds downweighted"
+      },
+      "static_scene": true
+    },
+    {
+      "id": "green_plate",
+      "label": "绿色盘子",
+      "short_id": "O4",
+      "role": "object_candidate",
+      "center_m": [
+        0.1160881599415809,
+        -0.43687487174398554,
+        0.04275363002752977
+      ],
+      "size_m": [
+        0.14617837104214182,
+        0.14617837104214182,
+        0.012439964131537072
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#9bd528",
+      "confidence": "low_to_medium",
+      "center_uncertainty_m": [
+        0.035,
+        0.035,
+        0.025
+      ],
+      "size_uncertainty_m": [
+        0.012,
+        0.012,
+        0.015
+      ],
+      "sources": [
+        "along_x",
+        "along_y"
+      ],
+      "evidence": {
+        "kind": "cylinder_enclosed_by_box",
+        "params": [
+          0.16058918970070982,
+          -0.4882691166858431,
+          0.14617837104214182,
+          0.012439964131537072
+        ],
+        "center_world": [
+          0.16058918970070982,
+          -0.4882691166858431,
+          0.006219982065768536
+        ],
+        "size_world": [
+          0.14617837104214182,
+          0.14617837104214182,
+          0.012439964131537072
+        ],
+        "fit_rms_px": 8.7918566165736,
+        "bbox_observations": {
+          "x": [
+            2613.24,
+            2803.64,
+            3170.16,
+            3046.3999999999996
+          ],
+          "y": [
+            2927.4,
+            2703.68,
+            3508.12,
+            3084.48
+          ]
+        },
+        "inference": "agent visual silhouette; plate/button height weak prior; hidden boundaries estimated",
+        "occlusion": "green button largely hidden in +Y; yellow button partly hidden"
+      },
+      "static_scene": true
+    },
+    {
+      "id": "yellow_button",
+      "label": "黄色按钮",
+      "short_id": "O5",
+      "role": "object_candidate",
+      "center_m": [
+        -0.12887624797912878,
+        -0.4811197647280903,
+        0.04954073996063987
+      ],
+      "size_m": [
+        0.08327903610140087,
+        0.08327903610140087,
+        0.026014183997757262
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#e9b828",
+      "confidence": "low_to_medium",
+      "center_uncertainty_m": [
+        0.035,
+        0.035,
+        0.025
+      ],
+      "size_uncertainty_m": [
+        0.012,
+        0.012,
+        0.015
+      ],
+      "sources": [
+        "along_x",
+        "along_y"
+      ],
+      "evidence": {
+        "kind": "cylinder_enclosed_by_box",
+        "params": [
+          0.13368198963396258,
+          -0.2407995745444176,
+          0.08327903610140087,
+          0.026014183997757262
+        ],
+        "center_world": [
+          0.13368198963396258,
+          -0.2407995745444176,
+          0.013007091998878631
+        ],
+        "size_world": [
+          0.08327903610140087,
+          0.08327903610140087,
+          0.026014183997757262
+        ],
+        "fit_rms_px": 7.990648393120282,
+        "bbox_observations": {
+          "x": [
+            2908.3599999999997,
+            3208.24,
+            3293.92,
+            3508.12
+          ],
+          "y": [
+            2027.76,
+            2846.48,
+            2399.04,
+            3141.6
+          ]
+        },
+        "inference": "agent visual silhouette; plate/button height weak prior; hidden boundaries estimated",
+        "occlusion": "green button largely hidden in +Y; yellow button partly hidden"
+      },
+      "static_scene": true
+    },
+    {
+      "id": "green_button",
+      "label": "绿色按钮",
+      "short_id": "O6",
+      "role": "object_candidate",
+      "center_m": [
+        -0.015697857675245952,
+        -0.46090212121586305,
+        0.04743978341623345
+      ],
+      "size_m": [
+        0.08835392459256666,
+        0.08835392459256666,
+        0.02181227090894443
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#139864",
+      "confidence": "low_to_medium",
+      "center_uncertainty_m": [
+        0.035,
+        0.035,
+        0.025
+      ],
+      "size_uncertainty_m": [
+        0.012,
+        0.012,
+        0.015
+      ],
+      "sources": [
+        "along_x"
+      ],
+      "evidence": {
+        "kind": "cylinder_enclosed_by_box",
+        "params": [
+          0.145889832472583,
+          -0.3551196065344109,
+          0.08835392459256666,
+          0.02181227090894443
+        ],
+        "center_world": [
+          0.145889832472583,
+          -0.3551196065344109,
+          0.010906135454472214
+        ],
+        "size_world": [
+          0.08835392459256666,
+          0.08835392459256666,
+          0.02181227090894443
+        ],
+        "fit_rms_px": 5.779194793561501,
+        "bbox_observations": {
+          "x": [
+            2808.4,
+            3013.08,
+            3179.68,
+            3260.6
+          ]
+        },
+        "inference": "agent visual silhouette; plate/button height weak prior; hidden boundaries estimated",
+        "occlusion": "green button largely hidden in +Y; yellow button partly hidden"
+      },
+      "static_scene": true
+    },
+    {
+      "id": "observed_table",
+      "label": "已见孔板桌面",
+      "short_id": "T",
+      "role": "support",
+      "center_m": [
+        -0.08078200932735617,
+        -0.5443485302466431,
+        0.020533647961761235
+      ],
+      "size_m": [
+        0.39021775766965655,
+        1.2531211770299735,
+        0.032
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#697587",
+      "confidence": "medium",
+      "center_uncertainty_m": [
+        0.05,
+        0.05,
+        0.035
+      ],
+      "size_uncertainty_m": [
+        0.1,
+        0.1,
+        0.02
+      ],
+      "notes": "Left edge clipped in +Y view; rectangular extent is approximate, not complete desk dimensions."
+    },
+    {
+      "id": "background_roi",
+      "label": "重点背景工作区",
+      "short_id": "W",
+      "role": "background_roi",
+      "center_m": [
+        0.013848299038215108,
+        -0.5376767418739318,
+        0.04053364796176123
+      ],
+      "size_m": [
+        0.3602177576696565,
+        0.5643303856020976,
+        0.008
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#19bdd0",
+      "confidence": "medium",
+      "center_uncertainty_m": [
+        0.06,
+        0.06,
+        0.03
+      ],
+      "size_uncertainty_m": [
+        0.12,
+        0.12,
+        0.01
+      ],
+      "notes": "Agent inferred from six object candidates plus table margin, clipped to observed tabletop bounds. Capture ROI, not a collision-free motion volume."
+    },
+    {
+      "id": "board",
+      "label": "标定板（辅助物）",
+      "short_id": "B",
+      "role": "reference",
+      "center_m": [
+        -0.2797467589485425,
+        -0.48542300276365447,
+        0.03853364796176124
+      ],
+      "size_m": [
+        0.28,
+        0.18,
+        0.004
+      ],
+      "yaw_deg": 94.03289199511687,
+      "color": "#376bd4",
+      "confidence": "high_for_board_geometry",
+      "center_uncertainty_m": [
+        0.03,
+        0.03,
+        0.02
+      ],
+      "size_uncertainty_m": [
+        0.001,
+        0.001,
+        0.002
+      ],
+      "notes": "14x9 inferred checker squares, 20 mm; marker edge 15 mm. Robot-base registration is still approximate."
+    },
+    {
+      "id": "robot_base",
+      "label": "机械臂基座",
+      "short_id": "R0",
+      "role": "robot_current",
+      "center_m": [
+        0,
+        0,
+        0.085
+      ],
+      "size_m": [
+        0.18,
+        0.18,
+        0.17
+      ],
+      "yaw_deg": 0,
+      "color": "#9ca5ad",
+      "confidence": "low_to_medium",
+      "center_uncertainty_m": [
+        0.03,
+        0.03,
+        0.025
+      ],
+      "size_uncertainty_m": [
+        0.025,
+        0.025,
+        0.04
+      ],
+      "notes": "Visual envelope; origin is estimated mounting-plane center, not factory calibrated base frame."
+    },
+    {
+      "id": "robot_link_1",
+      "label": "机械臂当前包络 1",
+      "short_id": "R1",
+      "role": "robot_current",
+      "center_m": [
+        -0.024241225183267677,
+        -0.01860219259065382,
+        0.12031168258664923
+      ],
+      "size_m": [
+        0.19848245036653533,
+        0.18720438518130764,
+        0.39062336517329843
+      ],
+      "yaw_deg": 0,
+      "color": "#a5adb6",
+      "confidence": "low",
+      "center_uncertainty_m": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "size_uncertainty_m": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "notes": "Loose axis-aligned current-pose envelope from visual correspondences; not a URDF or a fixed keepout."
+    },
+    {
+      "id": "robot_link_2",
+      "label": "机械臂当前包络 2",
+      "short_id": "R2",
+      "role": "robot_current",
+      "center_m": [
+        0.013127652543811437,
+        -0.12621155320735933,
+        0.41344407826219487
+      ],
+      "size_m": [
+        0.27322020582069356,
+        0.3280143360521034,
+        0.49564142617779283
+      ],
+      "yaw_deg": 0,
+      "color": "#a5adb6",
+      "confidence": "low",
+      "center_uncertainty_m": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "size_uncertainty_m": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "notes": "Loose axis-aligned current-pose envelope from visual correspondences; not a URDF or a fixed keepout."
+    },
+    {
+      "id": "robot_link_3",
+      "label": "机械臂当前包络 3",
+      "short_id": "R3",
+      "role": "robot_current",
+      "center_m": [
+        -0.030985548599111984,
+        -0.357030216828181,
+        0.46753345128211254
+      ],
+      "size_m": [
+        0.3614466081065404,
+        0.43362299118953995,
+        0.3874626801379576
+      ],
+      "yaw_deg": 0,
+      "color": "#a5adb6",
+      "confidence": "low",
+      "center_uncertainty_m": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "size_uncertainty_m": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "notes": "Loose axis-aligned current-pose envelope from visual correspondences; not a URDF or a fixed keepout."
+    },
+    {
+      "id": "robot_link_4",
+      "label": "机械臂当前包络 4",
+      "short_id": "R4",
+      "role": "robot_current",
+      "center_m": [
+        -0.08236775952753499,
+        -0.5584805638689128,
+        0.35362714848381666
+      ],
+      "size_m": [
+        0.2586821862496944,
+        0.26927770289192354,
+        0.1596500745413658
+      ],
+      "yaw_deg": 0,
+      "color": "#a5adb6",
+      "confidence": "low",
+      "center_uncertainty_m": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "size_uncertainty_m": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "notes": "Loose axis-aligned current-pose envelope from visual correspondences; not a URDF or a fixed keepout."
+    },
+    {
+      "id": "robot_link_5",
+      "label": "机械臂当前包络 5",
+      "short_id": "R5",
+      "role": "robot_current",
+      "center_m": [
+        -0.03336729464018715,
+        -0.6169666313745501,
+        0.28221640107565654
+      ],
+      "size_m": [
+        0.11068125647499877,
+        0.10230556788064885,
+        0.252471569357686
+      ],
+      "yaw_deg": 0,
+      "color": "#a5adb6",
+      "confidence": "low",
+      "center_uncertainty_m": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "size_uncertainty_m": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "notes": "Loose axis-aligned current-pose envelope from visual correspondences; not a URDF or a fixed keepout."
+    },
+    {
+      "id": "robot_link_6",
+      "label": "机械臂当前包络 6",
+      "short_id": "R6",
+      "role": "robot_current",
+      "center_m": [
+        -0.04168670995825437,
+        -0.610382586927575,
+        0.15709420342552072
+      ],
+      "size_m": [
+        0.10595757416113566,
+        0.11086252101330121,
+        0.19777282594258572
+      ],
+      "yaw_deg": 0,
+      "color": "#a5adb6",
+      "confidence": "low",
+      "center_uncertainty_m": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "size_uncertainty_m": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "notes": "Loose axis-aligned current-pose envelope from visual correspondences; not a URDF or a fixed keepout."
+    },
+    {
+      "id": "robot_bench",
+      "label": "基座支撑台局部",
+      "short_id": "S",
+      "role": "support",
+      "center_m": [
+        -0.14,
+        0.02,
+        -0.035
+      ],
+      "size_m": [
+        0.62,
+        0.5,
+        0.07
+      ],
+      "yaw_deg": 0,
+      "color": "#a7a8a9",
+      "confidence": "low",
+      "center_uncertainty_m": [
+        0.08,
+        0.08,
+        0.04
+      ],
+      "size_uncertainty_m": [
+        0.2,
+        0.2,
+        0.06
+      ],
+      "notes": "Visible local support under robot; cropped outer bounds and under-table volume unknown."
+    },
+    {
+      "id": "camera_fixture",
+      "label": "固定相机与支架",
+      "short_id": "K1",
+      "role": "keepout",
+      "center_m": [
+        0.4126388171977879,
+        -0.4071764305566197,
+        0.12772073228761244
+      ],
+      "size_m": [
+        0.355089817692834,
+        0.13550844244537397,
+        0.23237416865170243
+      ],
+      "yaw_deg": 0,
+      "color": "#db4b68",
+      "confidence": "medium",
+      "center_uncertainty_m": [
+        0.04,
+        0.05,
+        0.04
+      ],
+      "size_uncertainty_m": [
+        0.08,
+        0.1,
+        0.07
+      ],
+      "notes": "Conservative combined box includes articulated boom; not exact mesh."
+    },
+    {
+      "id": "table_bracket",
+      "label": "桌边固定支架",
+      "short_id": "K2",
+      "role": "keepout",
+      "center_m": [
+        0.4142716996720629,
+        -0.325041753409513,
+        0.07153364796176123
+      ],
+      "size_m": [
+        0.06,
+        0.06,
+        0.09
+      ],
+      "yaw_deg": 0,
+      "color": "#df6680",
+      "confidence": "low_to_medium",
+      "center_uncertainty_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "size_uncertainty_m": [
+        0.03,
+        0.03,
+        0.04
+      ],
+      "notes": "Handle/stop/bracket identity uncertain; treated as occupied fixture."
+    },
+    {
+      "id": "cable_unknown",
+      "label": "线缆与遮挡待核实区",
+      "short_id": "U1",
+      "role": "unknown",
+      "center_m": [
+        0.15254695417568545,
+        -0.22996532588965332,
+        0.18195390830673183
+      ],
+      "size_m": [
+        0.3850939083513709,
+        0.41993065177930666,
+        0.10390781661346364
+      ],
+      "yaw_deg": 0,
+      "color": "#bd78b5",
+      "confidence": "low",
+      "center_uncertainty_m": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "size_uncertainty_m": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "notes": "Approximate corridor only; cable sag and unseen routes are not reconstructed."
+    }
+  ],
+  "robot_centerline_m": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.048482450366535354,
+      -0.03720438518130764,
+      0.24062336517329846
+    ],
+    [
+      0.07473775545415823,
+      -0.21521872123341104,
+      0.5862647913510913
+    ],
+    [
+      -0.1367088526523822,
+      -0.49884171242295094,
+      0.34880211121313376
+    ],
+    [
+      -0.028026666402687774,
+      -0.6181194153148745,
+      0.35845218575449955
+    ],
+    [
+      -0.03870792287768653,
+      -0.6158138474342256,
+      0.20598061639681356
+    ],
+    [
+      -0.044665497038822194,
+      -0.6049513264209244,
+      0.10820779045422785
+    ]
+  ],
+  "automatic_selection": {
+    "objects": [
+      "green_cube",
+      "red_cube",
+      "yellow_cube",
+      "green_plate",
+      "yellow_button",
+      "green_button"
+    ],
+    "background": "object footprint union plus surrounding table",
+    "keepouts": [
+      "camera_fixture",
+      "table_bracket"
+    ],
+    "unknown": [
+      "cable_unknown",
+      "outside_image",
+      "behind_gripper",
+      "under_table"
+    ],
+    "lighting_probe": "no confidently identified mirror sphere or hemisphere in these views"
+  },
+  "capture_budget": {
+    "status": "provisional_design_estimate_not_planned_or_reachability_checked",
+    "objects": {
+      "candidate_stops_range": [
+        240,
+        480
+      ],
+      "assumption": "six candidates, about 40-80 useful viewpoints each before shared-view deduplication"
+    },
+    "background": {
+      "candidate_stops_range": [
+        120,
+        240
+      ],
+      "assumption": "several overlapping view bands over inferred task ROI"
+    },
+    "duration": "not estimated: current robot and capture timing not measured"
+  },
+  "uncertainty_method": "Agent-assigned heuristic ranges, not statistically calibrated or guaranteed bounds",
+  "notes": [
+    "No depth network or SAM3 run in test1.",
+    "Color component selection and semantic roles were supplied by the agent from the two images.",
+    "True calibration, live robot state, path planning and collision validation remain separate."
+  ]
+}

@@ -1,33 +1,16 @@
 ---
 name: plan-reconstruction-scan
-description: Plan a wrist-camera reconstruction scan from a global scene photograph, task prompt, calibrated robot profile and metric workspace; verify candidate views in simulation and export capture trajectories.
+description: Coordinate the current AutoCollect workflow from two global photos and a config, including registration and separately user-confirmed object/background capture plans.
 ---
 
-**Persistent transport requirement:** read `../../AGENTS.md` before server access. Reuse one existing interactive SSH connection; multiplex only with new-connection fallback disabled. Never reconnect automatically or spawn a fresh transport per command/frame. If it drops, stop remote work and obtain user direction before reconnecting. Use `../../scripts/ssh_session.py` and `../../hardware/remote_storage.py`.
+# AutoCollect 当前规划入口
 
-Read `../../docs/INPUTS.md` for required stage inputs, `../../docs/REAL_CAPTURE.md` for real RGB-D semantics, and `../../docs/EXPERIMENTS.md` for the actual scripts and external dependencies.
+使用 [v2规划与检查skill](../../v2/skills/plan-verified-reconstruction-scan/SKILL.md)，并读取 [四步流程](../../v2/WORKFLOW.md) 和 [输入说明](../../docs/INPUTS.md)。
 
+入口已经从旧的单张全局图+Prompt更新为两张带方向的全局图+config。Agent自动选择目标、操作区、其他背景和禁区；完整流程先做当前手眼/场景配准，再分别规划物体和清场背景。
 
-Use this for static tabletop object acquisition followed by an empty-background scan. V1 plans coverage up front; it does not automatically add feedback-driven rescans. Objects remain on the table; inaccessible undersides are excluded and reported.
+用户必须分别确认当前版本的物体与背景轨迹；清场完成信号不是背景轨迹批准。文档/离线规划请求不授权运动。启动完整流程时已有授权应被保留，不为每个动作重复询问。
 
-Use `../../scripts/calibrate_handeye.py` for fixed-board pose samples; it reports conditioning and board-consistency residuals, not image reprojection validation.
+当前背景预算500张，允许重叠；不同任务按其config和用户要求调整。源码、验证与执行边界由v2 skill及其引用维护，避免复制旧实验参数成为通用默认。
 
-Read `../../configs/scan_profile.json` for the current example and `../../scripts/plan_views.py` for the optical-view generator. Resolve all paths relative to this skill. The generator produces proposals, not collision-validated robot trajectories.
-
-1. Identify the **global scene photograph** separately from the fixed **overview camera** and the **wrist camera** streams. Establish its relationship to the robot base and tabletop using calibration targets or independently checked correspondences. Record image provenance, frame transforms, scale assumptions and independent registration residuals. Use the global photograph to identify the table, robot base, objects, supports and cables, then export a table-frame candidate-region map with observed obstacles, uncertainty and unknown regions. A planar image mapping locates points on the plane, not elevated supports or free space above it. Uncalibrated or occluded regions remain conditional/unknown, not collision-free. Scope environment coverage explicitly (task tabletop, full table, etc.); do not silently equate a configured patch with the entire environment.
-2. Load a robot adapter with joint limits, FK/IK, full robot/tool/camera collision geometry, control-frame convention, camera intrinsics and hand-eye transform. Reuse the workflow on another robot by replacing this profile and adapter, not by copying UR5 joint commands.
-3. If estimating hand-eye, start with the fixed board visible, use collision-checked small translations and rotations about multiple axes, assess conditioning and independent reprojection residuals. Board visibility alone is insufficient. Simulation ground-truth calibration must be labelled as such.
-4. Generate camera positions across the candidate region around the objects and task-relevant background, at multiple elevations/distances/azimuths with overlapping views. Do not fix shoulder joints or force every view through one centre merely for convenience when this collapses spatial coverage. Choose the spatial viewpoints before optimizing wrist rotation; roll changes framing but does not reveal the opposite side of an object. Search roll and off-centre target placement to use the gripper-free image region. A rigid gripper's camera-space mask is approximately fixed. Convert with `T_base_control = T_base_camera @ inverse(T_control_camera)`; T_A_B maps B coordinates into A. Camera optical axes are +Z forward,+X right,+Y down.
-5. First reject IK failures, joint-limit violations and inadequate framing/resolution. Before expensive transition screening, compare the proposed photo positions with any human reference in the same tabletop frame: show position-only 3D/top views, separate TCP and optical-camera centres, report horizontal/vertical spans and spatially deduplicated reference-neighbour coverage. Then compare TCP orientations, camera optical directions, per-object azimuth/elevation sectors and task-background framing. Declare task-specific thresholds and gaps; do not use frame count, wrist roll, time-weighted sample density, bounding-box span or frustum inclusion alone as a surface-coverage certificate. Save coverage-planning and visibility/collision gates separately. If coverage planning fails, replan before proceeding.
-
-   After the coverage-planning gate, reject occluded/low-quality views and collisions using current metric geometry. Unknown support/cable geometry is still unresolved even if a nominal exclusion circle or image projection was used for candidate generation. Check the entire interpolated transition, including self-collision and attached camera/gripper/support. Endpoint checks alone are insufficient. Report approximate collision checks as approximate; never label unchecked paths hardware-ready.
-6. Select and order feasible views for object directional coverage and task-relevant background surface coverage. A joint-distance ordering is only a visiting-order proposal until every transition is validated. Recompute all coverage metrics after collision/visibility pruning; passing coverage on the unpruned candidate set does not authorize execution of the reduced route. Save rejection reasons, remaining gaps, planned joint path, expected camera transforms and model/calibration provenance. Execution uses actual recorded states, not desired poses as ground truth.
-7. Simulate object phase first. Park the arm before scene clearing; retain table/base geometry and lighting. Revalidate the empty-scene background phase. Real clearing waits for the operator. Do not infer hardware execution authorization from simulation authorization.
-8. Respect the session's storage destination: when server-only storage is required, stage image data in bounded RAM, upload and checksum before releasing buffers or continuing; transfer failure stops collection and preserves unacknowledged buffers. Capture only after settling. Preserve RGB, metric depth, intrinsics, timestamps, actual joint/control/camera poses and frame mapping. Run the audit skill and inspect representative images before reporting success.
-
-Example proposal command from project root:
-`python scripts/plan_views.py --profile configs/scan_profile.json --output outputs/candidate_plan.json`
-
-The copied `../../env` is the simulation backend, with external asset/runtime dependencies. Keep generated data outside it. Real experiment runners exist under `../../experiments/20261115/capture/`; they depend on the original robot workspace and are not portable hardware adapters. A new session needs current calibration/scene checks and actual live-start validation. Preserve user authorization already given; do not repeatedly request the same execution approval.
-
-When densifying a checked joint segment, stops at 1/3 and 2/3 preserve that nominal joint path, but each actual-state-to-next-target connection must still be checked at execution. State RGB count, depth count, per-camera count and whether the start reference is included. Quality-based automatic replanning is proposed, not deployed; a schematic loop does not constitute an implementation.
+遵守 [AGENTS.md](../../AGENTS.md) 的唯一持久SSH和服务器存储要求。历史硬件源码存在不等于本轮可直接执行，首次实机运行要完成当前设备、控制器映射、配准和真实起点检查。

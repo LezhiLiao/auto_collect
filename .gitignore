@@ -24,3 +24,10 @@ __pycache__/
 *.safetensors
 .last_batch_sha256
 /图片1.png
+
+# v2 runtime data stay on the server
+/v2/test*/inputs/
+/v2/test*/outputs/
+/v2/runs/
+/v2/**/.cache/
+/v2/**/SESSION_NOTES.md

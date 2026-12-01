@@ -6,3 +6,7 @@ For the TwinAligner intranet server, keep ONE persistent SSH transport and reuse
 ## Repository boundaries
 
 This is the standalone private auto_collect project. Never change visibility to public or publish under TwinAligner unless explicitly requested. Keep raw captures, model checkpoints, credentials and environment copies outside Git. Preserve the distinction between global photo, fixed overview and wrist streams. Treat historical experimental scripts as environment-dependent code, not current live robot authorization. Tests and publishing must not command hardware. The diagram's feedback loop is proposed, not deployed. Read docs/INPUTS.md and docs/EXPERIMENTS.md before adapting the pipeline.
+
+## Current v2 workflow
+
+Use v2/WORKFLOW.md and v2/config.example.yaml. Inputs are two directed global photos plus config; registration precedes separately user-confirmed object and cleared-background capture. Current background budget is 500 views with overlap retained. Offline plans and historical executors do not imply live authorization. Updates to documentation, skills and publishing must not command hardware.

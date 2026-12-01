@@ -1,0 +1,54 @@
+scene: ../test1/outputs/scene_boxes.json
+handeye: inputs/handeye.json
+objective: maximize_proxy_surface_coverage_for_3dgs
+targets: all_object_candidates
+hardware_execution: false
+cables:
+  operator_guarantees_clearance: true
+  planning_policy: exclude_cable_unknown_volume
+  reminder_zh: 用户须保证整条轨迹中的线缆不会碰撞、缠绕或被拉紧；若无法保证，应将线缆加入障碍模型。
+  source: explicit user assurance in current task
+  combined_tool_proxy: Retain supplied d415_and_cable collider because camera/cable
+    geometry is not separated in source; exclude scene cable_unknown only.
+constraints:
+  robot_self_collision: true
+  tool_collision: true
+  table_collision: true
+  fixed_fixture_collision: true
+  live_start_state_available: false
+  minimum_model_clearance_m: 0.008
+  edge_joint_step_rad: 0.025
+  gripper_pose: open_zero_joint_assembly
+  joint_command_mapping_to_real_controller: not_validated
+  tool_geometry: original USD collision meshes, including combined D415 envelope
+sampling:
+  azimuth_step_deg: 15
+  elevation_deg:
+  - 15
+  - 25
+  - 40
+  - 60
+  - 80
+  distance_m:
+  - 0.16
+  - 0.24
+  - 0.34
+  roll_deg:
+  - 0
+  - 180
+  - 90
+  - 270
+stopping:
+  max_capture_views: 600
+  coverage_evaluation: visible proxy surface patches; underside excluded for static
+    tabletop objects
+selection:
+  layers:
+  - low_near
+  - middle
+  - high_wide
+  - high_near
+  high_near_azimuth_step_deg: 30
+  distance_priority: prefer required distance before proxy sample count
+  requested_budget_source: automatically derived coverage grid; no operator photo
+    limit supplied

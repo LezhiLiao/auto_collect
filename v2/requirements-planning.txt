@@ -1,0 +1,4 @@
+# Add to the repository base requirements. Versions used by the verified offline experiment.
+mujoco==3.2.5
+plotly==7.1.0
+# pxr/USD runtime and third-party robot meshes are supplied externally.

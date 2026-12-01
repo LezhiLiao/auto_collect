@@ -15,9 +15,11 @@ Inspect each capture session independently; object-filled and cleared-background
 - Check RGB/depth counts, readable files, dimensions, depth units and RGB-depth alignment, intrinsics/distortion, transform conventions, calibration source and frame indices.
 - For real capture, verify image exposure windows fall within the measured stationary window, using before/after joint and control poses. Simulation timestamps and ground-truth poses must remain labelled synthetic; do not fabricate hardware timing evidence.
 - Report sharpness, saturated/dark pixel fractions, valid depth, object pixel area and robot/gripper occlusion. Global sharpness and brightness alone do not establish target quality. Sensor-specific thresholds require calibration.
-- For each object, count distinct usable viewing directions/elevations and report missing reachable surface regions; repeated nearby frames do not establish complete coverage. Table-contact undersides are excluded in V1.
+- For each object, count distinct usable viewing directions/elevations and report missing reachable surface regions; repeated nearby frames do not establish complete coverage. Table-contact undersides are excluded in The current workflow.
 - For background, evaluate task-workspace surfaces and the base box at useful resolution; ignore distant curtain only when outside expected task views.
 - For references, report board corner detection and calibration residuals/conditioning, color-card clipping, and mirror-sphere clipped highlights. An absent reference is “not evaluated”, never a pass. HDR reference exposures remain separate from regular reconstruction images.
-- Inspect rendered previews. Output evidence, failures and unresolved checks. V1 produces a report and suggested future views only, with no feedback-driven robot motion.
+- Inspect rendered previews. Output evidence, failures and unresolved checks. The current workflow produces a report and suggested future views only, with no feedback-driven robot motion.
 
 Legacy integration target: session/trajectory.json and session/scan/{states.jsonl,summary.json,wrist/{color,depth,index.csv,meta.json},fixed/{...}}. The legacy importer resides in the external TwinAligner control/reconstruction workspace, not this standalone repository. Compatibility requires its actual exposure-window/state contract; a similar folder structure alone does not establish compatibility.
+
+For the current two-phase approval and output layout, read ../../v2/WORKFLOW.md and ../../v2/OUTPUT_CONTRACT.md. Audit the configured background scope, including peripheral directions when requested; do not call unknown box backs or hidden surfaces covered.
