@@ -1,0 +1,44 @@
+{
+  "source_views": 500,
+  "target_views": 300,
+  "surface_cover_selection_views": 9,
+  "method": "same-region budgets; preserve observable proxy surfaces first; farthest camera pose/orientation fill; checked path shortcuts",
+  "region_coverage_comparison": {
+    "camera_fixture": {
+      "visible_proxy_samples_500": 35,
+      "visible_proxy_samples_300": 35,
+      "three_direction_samples_500": 35,
+      "three_direction_samples_300": 35
+    },
+    "observed_table": {
+      "visible_proxy_samples_500": 245,
+      "visible_proxy_samples_300": 245,
+      "three_direction_samples_500": 241,
+      "three_direction_samples_300": 241
+    },
+    "operation_area": {
+      "visible_proxy_samples_500": 125,
+      "visible_proxy_samples_300": 125,
+      "three_direction_samples_500": 125,
+      "three_direction_samples_300": 125
+    },
+    "robot_bench": {
+      "visible_proxy_samples_500": 114,
+      "visible_proxy_samples_300": 114,
+      "three_direction_samples_500": 114,
+      "three_direction_samples_300": 114
+    },
+    "table_bracket": {
+      "visible_proxy_samples_500": 18,
+      "visible_proxy_samples_300": 18,
+      "three_direction_samples_500": 18,
+      "three_direction_samples_300": 18
+    },
+    "wood_table": {
+      "visible_proxy_samples_500": 96,
+      "visible_proxy_samples_300": 96,
+      "three_direction_samples_500": 96,
+      "three_direction_samples_300": 96
+    }
+  }
+}

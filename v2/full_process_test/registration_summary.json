@@ -1,0 +1,8 @@
+{
+  "status": "passed_local_existing_handeye_verification",
+  "sample_count": 8,
+  "new_handeye_solved": false,
+  "existing_handeye_verified_locally": true,
+  "maximum_translation_from_mean_m": 0.002002901738335097,
+  "maximum_rotation_from_mean_deg": 0.36790236657827435
+}

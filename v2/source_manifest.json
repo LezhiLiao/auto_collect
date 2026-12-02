@@ -4,36 +4,36 @@
     {
       "source_relative_to_server_v2": "WORKFLOW.md",
       "published_path": "v2/WORKFLOW.md",
-      "source_sha256": "a16ec0ebff3439c6319076eeff0798c2c3333ef9a668888256579928b7abacbe",
-      "published_sha256": "a16ec0ebff3439c6319076eeff0798c2c3333ef9a668888256579928b7abacbe",
-      "adaptation": "unchanged source"
+      "source_sha256": "192fba8d6b31e5c77c227f8a9552a888272f5beae0bcc9a20c5bf74d55e3e9f0",
+      "published_sha256": "f825fdc9aef2faead2fe0719b6725c43a7cba2de0520ecedd735a9bcdfdd1f06",
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "INPUT_CONTRACT.md",
       "published_path": "v2/INPUT_CONTRACT.md",
-      "source_sha256": "30b4b58c08d93367acc133092590077f96927e6c4837465a8109df652c23a351",
-      "published_sha256": "30b4b58c08d93367acc133092590077f96927e6c4837465a8109df652c23a351",
+      "source_sha256": "68c46e2dfcb13bd50f1ea62baf67be75184a25e1ca7d1fe4e730fb1b27fa9ace",
+      "published_sha256": "68c46e2dfcb13bd50f1ea62baf67be75184a25e1ca7d1fe4e730fb1b27fa9ace",
       "adaptation": "unchanged source"
     },
     {
       "source_relative_to_server_v2": "OUTPUT_CONTRACT.md",
       "published_path": "v2/OUTPUT_CONTRACT.md",
-      "source_sha256": "8eabb9173a972f328bfdbcefc59b4ba058a4112f8f08540475513a2a3552999c",
-      "published_sha256": "8eabb9173a972f328bfdbcefc59b4ba058a4112f8f08540475513a2a3552999c",
-      "adaptation": "unchanged source"
+      "source_sha256": "26a63835ff76f15af19b49ac8b3a1ee8d8555bf7ac15078868e0e6eab223184d",
+      "published_sha256": "6ad1011e885c5ca7f656207db9368aaf6b2373c55f465265e4fa0e47cb82f9ad",
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "config.example.yaml",
       "published_path": "v2/config.example.yaml",
-      "source_sha256": "8de345d4c1d4b7849f2f4ac28045bf343105b1dd6e55f428705c77963607d848",
-      "published_sha256": "008d7dca5f02dee8c44ee0a748bbc9a52fe1afd7283404fbe95c40e2ec58eee2",
+      "source_sha256": "9602997567449d0874850bcb6ee296b36c41770df3ab83a6107e99a33a72fdc1",
+      "published_sha256": "9602997567449d0874850bcb6ee296b36c41770df3ab83a6107e99a33a72fdc1",
       "adaptation": "publication paths, input/output contract, or source snapshot context"
     },
     {
       "source_relative_to_server_v2": "skills/infer-scene-from-global-views/SKILL.md",
       "published_path": "v2/skills/infer-scene-from-global-views/SKILL.md",
-      "source_sha256": "1410a72a3862f2b69b55597451686e42331fa5266d2fc452de9b62ee7478021f",
-      "published_sha256": "1410a72a3862f2b69b55597451686e42331fa5266d2fc452de9b62ee7478021f",
+      "source_sha256": "334e9c98823a4bbdfbffce2c1f30b7daab497669abae2499ea1e561c6ec9f6e0",
+      "published_sha256": "334e9c98823a4bbdfbffce2c1f30b7daab497669abae2499ea1e561c6ec9f6e0",
       "adaptation": "unchanged source"
     },
     {
@@ -41,20 +41,20 @@
       "published_path": "v2/skills/infer-scene-from-global-views/references/test1.md",
       "source_sha256": "e1f8b00e0949fd41ad300b0c8e45b33ea61aa42a44e3ab64e3536c428680b78c",
       "published_sha256": "65d568ad26ce40c1223319b0d7e54b79a078ee71cdd76ca0e5c0a67017fa5cd7",
-      "adaptation": "publication paths, input/output contract, or source snapshot context"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "skills/plan-verified-reconstruction-scan/SKILL.md",
       "published_path": "v2/skills/plan-verified-reconstruction-scan/SKILL.md",
-      "source_sha256": "5ea36605265930480faca4ee4398a37aa01fd9764c7e4eb2fd8a247aa26ea062",
-      "published_sha256": "5ea36605265930480faca4ee4398a37aa01fd9764c7e4eb2fd8a247aa26ea062",
+      "source_sha256": "31cf448d54757de97babdb92d35b2faad3ad6542e7e4753943b8a25d055bcb05",
+      "published_sha256": "31cf448d54757de97babdb92d35b2faad3ad6542e7e4753943b8a25d055bcb05",
       "adaptation": "unchanged source"
     },
     {
       "source_relative_to_server_v2": "skills/plan-verified-reconstruction-scan/references/verified-example.md",
       "published_path": "v2/skills/plan-verified-reconstruction-scan/references/verified-example.md",
-      "source_sha256": "870ad5aeb5c320f42658b98c4d53bbb5967dc79f50a4bd466880c8dc72da6926",
-      "published_sha256": "870ad5aeb5c320f42658b98c4d53bbb5967dc79f50a4bd466880c8dc72da6926",
+      "source_sha256": "dbd67ea323e1e09082edbe75048b052b90c0849a93c7fed52973d203a90a225f",
+      "published_sha256": "dbd67ea323e1e09082edbe75048b052b90c0849a93c7fed52973d203a90a225f",
       "adaptation": "unchanged source"
     },
     {
@@ -69,35 +69,35 @@
       "published_path": "v2/test1/scripts/estimate_board_geometry.py",
       "source_sha256": "cf7ebf08e11542c5c11980afe291010a768154ad52c3f35659b516c429f4120a",
       "published_sha256": "70fb4b814aebc39c596bcf8af4dd1722eb01f1853da4925296a774e7880254b2",
-      "adaptation": "repository-relative output roots / explicit external source arguments"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "test1/scripts/build_scene_boxes.py",
       "published_path": "v2/test1/scripts/build_scene_boxes.py",
       "source_sha256": "c0fb7448a3507e860e3930c3d44fe57982c318ca5c621b345300f9554ed28b7b",
       "published_sha256": "51a7e314e4e300c3f09a56a25513f2145e3737e4e5a24c74ff3a537e7f021b30",
-      "adaptation": "repository-relative output roots / explicit external source arguments"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "test1/scripts/render_scene_boxes.py",
       "published_path": "v2/test1/scripts/render_scene_boxes.py",
       "source_sha256": "ddb48bea90f78556d56cf5c92aac3edf32c6fc0f3e04ed78e792a7c366cc1169",
       "published_sha256": "cdb9d8870793cf93549d63f5380fb9465dcae67eba33ba551e2c512b4b4b29eb",
-      "adaptation": "repository-relative output roots / explicit external source arguments"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "test1/README.md",
       "published_path": "v2/test1/README.md",
       "source_sha256": "6ed070d07af7e7aadebca68a8300afa0e4f101a24099f3e33c998e313dbe6a87",
       "published_sha256": "f7f9f7ee401f7373d1e024092c7d8f3dd157b6dd50219665e2189159882a973b",
-      "adaptation": "publication paths, input/output contract, or source snapshot context"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "test2/scripts/extract_robot_usd.py",
       "published_path": "v2/test2/scripts/extract_robot_usd.py",
       "source_sha256": "4d810b47e2e4d8bcaba5a276d9450ad43ae67cb4cda8dd4895f1562d855eeae4",
       "published_sha256": "4e6dea101b415e2faa26e0df57a8076a7c4228da99d7eb33dd99809dd812df92",
-      "adaptation": "repository-relative output roots / explicit external source arguments"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "test2/scripts/robot_model.py",
@@ -153,7 +153,7 @@
       "published_path": "v2/test2/README.md",
       "source_sha256": "02808ecdc5ce3093ad2ab10635f93adf045005bb99edd858f303829c0351ddaa",
       "published_sha256": "2bd8c4479ea3377807b42de6b1efb1c520827672d7d91cb32f548f4e0a6be9f8",
-      "adaptation": "publication paths, input/output contract, or source snapshot context"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "test2/config.yaml",
@@ -167,7 +167,7 @@
       "published_path": "v2/test3/scripts/prepare_background.py",
       "source_sha256": "6a16fdce2b2f90fb604b4d7e743e1184a74a1e3717fb9b1279760d4f1447ba79",
       "published_sha256": "86061dd0c9e82e8d5d50eec0a4f978201027cb62dde6fbb61a2ebbb9834ee846",
-      "adaptation": "repository-relative output roots / explicit external source arguments"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "test3/scripts/robot_model.py",
@@ -230,7 +230,7 @@
       "published_path": "v2/test3/README.md",
       "source_sha256": "4a300ae2860e81fdce813a894add71b2bbf3a2d4ce7160852450cbc7cee0dc49",
       "published_sha256": "6be13c30e495fcef1943fc90ddde73f47fc3e7f9f22c08e40d386c1db03ab898",
-      "adaptation": "publication paths, input/output contract, or source snapshot context"
+      "adaptation": "publication paths and documented snapshot context; current confirmed-run docs supersede historical scope"
     },
     {
       "source_relative_to_server_v2": "test3/config.yaml",

@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "plan_sha256": "41560d77e0580cc9dcfbd047f55a0f8518d8111a3eb4fd5bbe44f2b15ad05432",
+  "path_samples": 15141,
+  "required_clearance_mm": 40,
+  "minimum_clearances": {
+    "self": {
+      "distance_m": 0.04000141488312775,
+      "geoms": [
+        "robot_wrist_1_link_0",
+        "robot_robotiq_base_link_2"
+      ],
+      "sample_index": 13580,
+      "q_rad": [
+        0.1928512142187485,
+        -1.3384948490374609,
+        2.1486285040199746,
+        -1.2217591590426358,
+        -1.1816127582800868,
+        1.964065991686189
+      ]
+    },
+    "environment": {
+      "distance_m": 0.04060890284126329,
+      "geoms": [
+        "env_camera_fixture",
+        "robot_right_inner_finger_0"
+      ],
+      "sample_index": 14559,
+      "q_rad": [
+        1.7474739802112664,
+        -0.6896549882426728,
+        0.8699047803277692,
+        -0.7675955692757057,
+        -1.548110206275281,
+        -1.9432095564320875
+      ]
+    },
+    "joint_assembly": {
+      "forearm_link | wrist_2_link": {
+        "distance_m": 0.030412937710921566,
+        "geoms": [
+          "robot_forearm_link_0",
+          "robot_wrist_2_link_0"
+        ],
+        "sample_index": 10715,
+        "q_rad": [
+          0.8785363858457593,
+          -1.6383300604121698,
+          2.6849609834780033,
+          -3.6129595835865445,
+          -1.1977316406145535,
+          -0.218746227510275
+        ]
+      },
+      "wrist_1_link | wrist_3_link": {
+        "distance_m": 0.017403356069305806,
+        "geoms": [
+          "robot_wrist_1_link_0",
+          "robot_wrist_3_link_0"
+        ],
+        "sample_index": 7649,
+        "q_rad": [
+          1.7752131309103927,
+          -1.0414620501565348,
+          1.6694723171020425,
+          -1.985930572613144,
+          -2.3382540113002497,
+          -1.2704995803262458
+        ]
+      }
+    }
+  },
+  "independent_distance_validation": [
+    {
+      "label": "current",
+      "geoms": [
+        "robot_upper_arm_link_0",
+        "robot_robotiq_base_link_2"
+      ],
+      "native_distance_range_m": [
+        0.04092228637252626,
+        0.04092228637252626
+      ],
+      "independent_convex_QP_distance_m": 0.04092228637252619,
+      "max_difference_m": 6.938893903907228e-17,
+      "independent_closest_points": [
+        [
+          -0.018094887668869495,
+          -0.08229544106746264,
+          0.21964439857139514
+        ],
+        [
+          -0.049579689125671206,
+          -0.08537279925576473,
+          0.2456034175390239
+        ]
+      ]
+    },
+    {
+      "label": "minimum_self",
+      "geoms": [
+        "robot_wrist_1_link_0",
+        "robot_robotiq_base_link_2"
+      ],
+      "native_distance_range_m": [
+        0.04000140696344841,
+        0.04000140696344841
+      ],
+      "independent_convex_QP_distance_m": 0.04000140696344841,
+      "max_difference_m": 0.0,
+      "independent_closest_points": [
+        [
+          -0.28443068635555147,
+          -0.19338769945159923,
+          0.3195179270968857
+        ],
+        [
+          -0.24624734174741358,
+          -0.18859756490423688,
+          0.3086000809443805
+        ]
+      ]
+    },
+    {
+      "label": "minimum_environment",
+      "geoms": [
+        "env_camera_fixture",
+        "robot_right_inner_finger_0"
+      ],
+      "native_distance_range_m": [
+        0.04060890018970116,
+        0.04060890018970116
+      ],
+      "independent_convex_QP_distance_m": 0.04060890018970114,
+      "max_difference_m": 2.0816681711721685e-17,
+      "independent_closest_points": [
+        [
+          0.25306362481433836,
+          -0.4663670623986896,
+          0.16892839930609604
+        ],
+        [
+          0.22372966321386697,
+          -0.49444896183056203,
+          0.1688367710496389
+        ]
+      ]
+    }
+  ],
+  "legacy_issue": "MuJoCo 3.2.5 legacy MPR positive-distance results depend on margin/distmax. Native GJK enabled and cross-checked against convex QP. Earlier legacy distance reports superseded.",
+  "source": "https://mujoco.readthedocs.io/en/stable/computation/#geom-distance"
+}

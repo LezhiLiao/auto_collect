@@ -1,4 +1,3 @@
-
 ## Persistent SSH rule — user requirement
 
 For the TwinAligner intranet server, keep ONE persistent SSH transport and reuse it throughout the task. Repeated new SSH connections can trigger an intranet ban that is difficult to remove. Never retry a failed connection automatically, loop reconnects, or create a fresh ssh/scp/rsync connection per command or frame. Use the already-open interactive SSH session; file transfers may reuse its existing ControlMaster socket only if fallback to a new connection is disabled. If the session drops, stop remote operations and report it; obtain user direction before reconnecting. This applies to generated scripts and capture uploaders too. Store capture data and large artifacts on the server, with local temporary buffers in RAM.
@@ -9,4 +8,4 @@ This is the standalone private auto_collect project. Never change visibility to 
 
 ## Current v2 workflow
 
-Use v2/WORKFLOW.md and v2/config.example.yaml. Inputs are two directed global photos plus config; registration precedes separately user-confirmed object and cleared-background capture. Current background budget is 500 views with overlap retained. Offline plans and historical executors do not imply live authorization. Updates to documentation, skills and publishing must not command hardware.
+Use v2/WORKFLOW.md and v2/config.example.yaml. Inputs are two directed global photos plus config; registration precedes separately user-confirmed object and cleared-background capture. Current background budget is 300 views with overlap retained. The completed physical test recorded 452 object and 300 background views per camera. Use clearance_mm: 40 and the bounded motion/cable policy documented in v2/WORKFLOW.md. v2/full_process_test/source is an environment-dependent source archive: never import its hardware modules for tests. Offline plans and historical executors do not imply live authorization. Updates to documentation, skills and publishing must not command hardware.

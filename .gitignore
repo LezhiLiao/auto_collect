@@ -31,3 +31,13 @@ __pycache__/
 /v2/runs/
 /v2/**/.cache/
 /v2/**/SESSION_NOTES.md
+
+# Completed-run raw data and live authorization remain server-only.
+/v2/full_process_test/objects/
+/v2/full_process_test/background/
+/v2/full_process_test/calibration/
+/v2/full_process_test/device_io/
+/v2/full_process_test/planning/
+/v2/full_process_test/reports/
+/v2/full_process_test/*.jpg
+/v2/full_process_test/*.html

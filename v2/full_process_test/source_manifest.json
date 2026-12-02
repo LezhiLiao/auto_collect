@@ -1,0 +1,383 @@
+{
+  "source_run": "server v2/full_process_test",
+  "entries": [
+    {
+      "source_relative_to_run": "device_io/device_bridge.py",
+      "published_path": "v2/full_process_test/source/device_io/device_bridge.py",
+      "sha256": "467f9824cf37e8a787518270a4a4c7c574e7f4e712f61999f64d0fd9d9596a43",
+      "bytes": 14909,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "device_io/scan_bridge_v4.py",
+      "published_path": "v2/full_process_test/source/device_io/scan_bridge_v4.py",
+      "sha256": "22dee86558e4aaf6b3f77270995d66b0c53a65160155b112e24e0808426de552",
+      "bytes": 25038,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/build_500.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/build_500.py",
+      "sha256": "6ae4fc231f42a16713c9cd3ec4c12e28aa247dce1790e2b3bd09863a19445f96",
+      "bytes": 220,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/build_route.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/build_route.py",
+      "sha256": "c336e395df4fa647c3775a0a894982fbed71b65b083ef97873401ad00c3a42d2",
+      "bytes": 12591,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/finalize_current.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/finalize_current.py",
+      "sha256": "9d8913bf436b65722a6f60b076d8a7d96de91063b4c7a2182e67e875a1d41dcb",
+      "bytes": 5529,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/finish_current.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/finish_current.py",
+      "sha256": "4e77a0e838444fbe79a5f123e113db60845e0bca170daa4ada28b30e8a69a6e4",
+      "bytes": 228,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/generate_candidates.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/generate_candidates.py",
+      "sha256": "38414ef58f1a3456258670234ae6632a5007573be4bcc1272cb6d613127b093d",
+      "bytes": 5201,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/optimize_route.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/optimize_route.py",
+      "sha256": "81343bba14b947919bb32131d378901c2a713e3800acf2c1d6230748d91d5be1",
+      "bytes": 4812,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/rebuild_300.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/rebuild_300.py",
+      "sha256": "7132f9d98b946a5356b7bc9ee70ccd655a6712a4bf2db4e7135b93278462f97d",
+      "bytes": 264,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/rebuild_all.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/rebuild_all.py",
+      "sha256": "5e2846d542dd618a286969efee79f8c90ca503bd4cd9c7f549b8a8be18404ffd",
+      "bytes": 122,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/render_background.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/render_background.py",
+      "sha256": "d3cbbd7e67fb9748bec80376cb4609faafb9def804a877dc9a60721295890103",
+      "bytes": 10900,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/robot_model.py",
+      "sha256": "5518d1f187f12910029df8d9a48e4f13ed031a1e5300ab4ab2d66cb16f112d8d",
+      "bytes": 8876,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/safe_robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/safe_robot_model.py",
+      "sha256": "79565b1dbc7254448ce06fdd2e75aa8805cee8c175ec84f3a3cf953825d89c45",
+      "bytes": 2015,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_300/scripts/select_300.py",
+      "published_path": "v2/full_process_test/source/planning/background_300/scripts/select_300.py",
+      "sha256": "db0140e70adc25114059945a94d70a6f01682d6fe6620a21797a79955622ebfc",
+      "bytes": 7622,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/build_500.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/build_500.py",
+      "sha256": "6ae4fc231f42a16713c9cd3ec4c12e28aa247dce1790e2b3bd09863a19445f96",
+      "bytes": 220,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/build_route.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/build_route.py",
+      "sha256": "35dd71cd044a04f872f0d713b3ee39a87749c87e158cb11682fba183ada471a3",
+      "bytes": 12480,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/finalize_current.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/finalize_current.py",
+      "sha256": "36f72e15b28418ddfac00588b647785e6fccc1712267a96839edd03ab2f7d2f0",
+      "bytes": 5282,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/finish_current.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/finish_current.py",
+      "sha256": "4e77a0e838444fbe79a5f123e113db60845e0bca170daa4ada28b30e8a69a6e4",
+      "bytes": 228,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/generate_candidates.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/generate_candidates.py",
+      "sha256": "38414ef58f1a3456258670234ae6632a5007573be4bcc1272cb6d613127b093d",
+      "bytes": 5201,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/optimize_route.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/optimize_route.py",
+      "sha256": "81343bba14b947919bb32131d378901c2a713e3800acf2c1d6230748d91d5be1",
+      "bytes": 4812,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/rebuild_all.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/rebuild_all.py",
+      "sha256": "75e5d7eeee2ccba287b94dcd8ae850b851dc2ecfb17ae144a885289baa8530cd",
+      "bytes": 281,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/render_background.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/render_background.py",
+      "sha256": "f82ab73fe0eb0ab8e2ad0a4097af87543378f168a4a9f070ea847ddb13049d9b",
+      "bytes": 10864,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/robot_model.py",
+      "sha256": "5518d1f187f12910029df8d9a48e4f13ed031a1e5300ab4ab2d66cb16f112d8d",
+      "bytes": 8876,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/background_v4/scripts/safe_robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/background_v4/scripts/safe_robot_model.py",
+      "sha256": "79565b1dbc7254448ce06fdd2e75aa8805cee8c175ec84f3a3cf953825d89c45",
+      "bytes": 2015,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects/scripts/build_route.py",
+      "published_path": "v2/full_process_test/source/planning/objects/scripts/build_route.py",
+      "sha256": "691326bb09695dbeade97860e47d0be64cc0c9432125b0aebe13dcbb44792bb6",
+      "bytes": 9792,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects/scripts/finalize_plan.py",
+      "published_path": "v2/full_process_test/source/planning/objects/scripts/finalize_plan.py",
+      "sha256": "6d55bd1f3cf0851648f20d0f97b63beda5058eb04e9f7d81a0250ac4019ef9a7",
+      "bytes": 8001,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects/scripts/generate_candidates.py",
+      "published_path": "v2/full_process_test/source/planning/objects/scripts/generate_candidates.py",
+      "sha256": "bf9f1485267a6e540e6ed88f2fc06786913c2dc74394952c14bfae4a3d3860fa",
+      "bytes": 5604,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects/scripts/optimize_route.py",
+      "published_path": "v2/full_process_test/source/planning/objects/scripts/optimize_route.py",
+      "sha256": "4051f91ab0dd05972ece2035138451294106c43a12fbbf8fddf32a027fb8d8b4",
+      "bytes": 4664,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects/scripts/render_trajectory.py",
+      "published_path": "v2/full_process_test/source/planning/objects/scripts/render_trajectory.py",
+      "sha256": "b1531c8f97a5e9bf7b171ba0bf8190283c0f60212ea5ed887787c7b8bc0c9cb7",
+      "bytes": 10533,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects/scripts/robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/objects/scripts/robot_model.py",
+      "sha256": "ee119ba67d324b199997faff4ab72125ce9a4b6e0228c5419c1332c83039947d",
+      "bytes": 8575,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects_v2/scripts/plan_remaining.py",
+      "published_path": "v2/full_process_test/source/planning/objects_v2/scripts/plan_remaining.py",
+      "sha256": "489524295e39c4c23a1af93af1891cca640c1124e65ad3d47f2248ca1aaf717c",
+      "bytes": 10944,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects_v2/scripts/render_trajectory.py",
+      "published_path": "v2/full_process_test/source/planning/objects_v2/scripts/render_trajectory.py",
+      "sha256": "d2eedb270a5e157ccf18133d0d039368f4e300d28b80fab4606639991bc264da",
+      "bytes": 10588,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects_v2/scripts/robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/objects_v2/scripts/robot_model.py",
+      "sha256": "ee119ba67d324b199997faff4ab72125ce9a4b6e0228c5419c1332c83039947d",
+      "bytes": 8575,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects_v2/scripts/safe_robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/objects_v2/scripts/safe_robot_model.py",
+      "sha256": "45ad8ab8b8fbb6733a0d675d4fc8b9081d2a73088a5b3c5afa56c31db267b168",
+      "bytes": 1026,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects_v4/scripts/plan_remaining.py",
+      "published_path": "v2/full_process_test/source/planning/objects_v4/scripts/plan_remaining.py",
+      "sha256": "865c198d939aa74a46e72dd7e24889dafaae698583d93e0e4bcd750f928e5e2e",
+      "bytes": 12312,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects_v4/scripts/render_trajectory.py",
+      "published_path": "v2/full_process_test/source/planning/objects_v4/scripts/render_trajectory.py",
+      "sha256": "0d8cb5e82d6fdb0329b84949a2facb2ebd427cc463569e347ac8b5f3f741b808",
+      "bytes": 10617,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects_v4/scripts/robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/objects_v4/scripts/robot_model.py",
+      "sha256": "5518d1f187f12910029df8d9a48e4f13ed031a1e5300ab4ab2d66cb16f112d8d",
+      "bytes": 8876,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "planning/objects_v4/scripts/safe_robot_model.py",
+      "published_path": "v2/full_process_test/source/planning/objects_v4/scripts/safe_robot_model.py",
+      "sha256": "79565b1dbc7254448ce06fdd2e75aa8805cee8c175ec84f3a3cf953825d89c45",
+      "bytes": 2015,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/audit_completed_collection.py",
+      "published_path": "v2/full_process_test/source/scripts/audit_completed_collection.py",
+      "sha256": "8e745a611c98ea7edffdd32a6b5c476c5ebc2d0ab4abd70306d2a40baa812a1f",
+      "bytes": 6051,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/audit_motion_singularity_winding.py",
+      "published_path": "v2/full_process_test/source/scripts/audit_motion_singularity_winding.py",
+      "sha256": "124a5eb90550dc5a53fd9bbc862f57fadf9225dd9d0d691595157dded4e7833b",
+      "bytes": 2649,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/audit_self_clearance.py",
+      "published_path": "v2/full_process_test/source/scripts/audit_self_clearance.py",
+      "sha256": "28e5cceca6f01f9a727120b7e5732ece86d0c508e440bb66545d6feca934d02c",
+      "bytes": 2273,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/build_current_scene.py",
+      "published_path": "v2/full_process_test/source/scripts/build_current_scene.py",
+      "sha256": "6f44fbcb63137685c24b1534245f69cb5a6c6f7e46338b4e697c83dbb19be833",
+      "bytes": 10768,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/estimate_global_geometry.py",
+      "published_path": "v2/full_process_test/source/scripts/estimate_global_geometry.py",
+      "sha256": "a11f5cbc84ded7658944ef6ab87faa38a4923e4212531ef010905c4222324b70",
+      "bytes": 3027,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/observe_background_clearance.py",
+      "published_path": "v2/full_process_test/source/scripts/observe_background_clearance.py",
+      "sha256": "142f5d07f9485c9612ed8d06e6c8ad2195835ce7851bf847327db1498521afc2",
+      "bytes": 1780,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/prepare_background_current.py",
+      "published_path": "v2/full_process_test/source/scripts/prepare_background_current.py",
+      "sha256": "2d3e3b8a046be7f5f0a1101fe6c41cfdbfb8444619667c3193048fa4702e4043",
+      "bytes": 6601,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/prepare_background_execution.py",
+      "published_path": "v2/full_process_test/source/scripts/prepare_background_execution.py",
+      "sha256": "7b009e51b59c78b6eee4f2e53da41757ed304c5c8222aa0924c433ed4fcefca0",
+      "bytes": 3874,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/prepare_registration.py",
+      "published_path": "v2/full_process_test/source/scripts/prepare_registration.py",
+      "sha256": "d73c8422c08070abd67562b6063c1af3f5de6ccf056171fa8abea8a4ec90f224",
+      "bytes": 7746,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/run_background_capture.py",
+      "published_path": "v2/full_process_test/source/scripts/run_background_capture.py",
+      "sha256": "3eaddc09510e4d9bb87e1c71ef3880e3a7ac2c51572cc4089cad6716bf2ac153",
+      "bytes": 7004,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/run_object_capture.py",
+      "published_path": "v2/full_process_test/source/scripts/run_object_capture.py",
+      "sha256": "b44b98daf87b135b1ef12c3dc30cfd733d1488b36336c967e3a23adb88d5d835",
+      "bytes": 16070,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/run_remaining_capture_v4.py",
+      "published_path": "v2/full_process_test/source/scripts/run_remaining_capture_v4.py",
+      "sha256": "2b5b4f35b77bda940328481de168b91640d10f55be851469026df657f815ac6f",
+      "bytes": 8674,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/validate_controller_background.py",
+      "published_path": "v2/full_process_test/source/scripts/validate_controller_background.py",
+      "sha256": "b969fe0d3a8b7f34e314dffa25c07902d8d508b5d98f17d46684fc9577bcdac0",
+      "bytes": 4045,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/validate_controller_plan.py",
+      "published_path": "v2/full_process_test/source/scripts/validate_controller_plan.py",
+      "sha256": "91406324d3cdb8d8f9d96c35061dd5f43e6d2a82f2f963fc1ffdbca9c15f4ccd",
+      "bytes": 3644,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/validate_controller_plan_v4.py",
+      "published_path": "v2/full_process_test/source/scripts/validate_controller_plan_v4.py",
+      "sha256": "277cdb5362f6a32d0e5e278a78e58896248906949a80d7eea3fa4da8ba8efee2",
+      "bytes": 3793,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    },
+    {
+      "source_relative_to_run": "scripts/validate_native_distance_40mm.py",
+      "published_path": "v2/full_process_test/source/scripts/validate_native_distance_40mm.py",
+      "sha256": "352b28054337708b733f78d1b81d1d84e62ec911e2097c4dd8276ac791479289",
+      "bytes": 4166,
+      "adaptation": "byte-identical source snapshot; not a portable live entrypoint"
+    }
+  ]
+}

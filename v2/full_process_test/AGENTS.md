@@ -1,0 +1,2 @@
+# Completed-run archive
+This directory records a finished physical test. Source files are byte-identical server snapshots, including historical early-stage executors. Some modules connect to hardware or write runtime files at import time. Do not import or execute them for publication checks. Compile-only checks and pure repository tests are appropriate. Historical approvals, addresses and paths are not authorization or a ready installation profile for a new run. Use current v2/WORKFLOW.md and a separate run workspace when a new physical run is authorized.

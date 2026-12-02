@@ -1,0 +1,57 @@
+{
+  "status": "offline_and_controller_checks_passed",
+  "capture_count": 174,
+  "existing_dataset_views": 278,
+  "waypoints": 277,
+  "path_samples": 15141,
+  "minimum_scaled_singular_value": 0.06640416071401378,
+  "maximum_joint_command_deg": 24.565958972835226,
+  "wrist3_offset_range_deg": [
+    -113.14550244177883,
+    133.59627505152824
+  ],
+  "parking_added_turns": 0,
+  "estimated_motion_plus_settle_min": 5.452882946980371,
+  "replaced_views": 46,
+  "plan_sha256": "41560d77e0580cc9dcfbd047f55a0f8518d8111a3eb4fd5bbe44f2b15ad05432",
+  "jacobian_finite_difference_max_error": 4.985638193955033e-09,
+  "policy": {
+    "version": "bounded_40mm_nativeccd_v4",
+    "speed_rad_s": 0.6666666666666666,
+    "acceleration_rad_s2": 0.9333333333333332,
+    "first_move_speed_rad_s": 0.3333333333333333,
+    "wrist3_reference_rad": -0.36762887636293584,
+    "max_wrist3_offset_deg": 150,
+    "reference_note": "joint angle at collection start; this is a software excursion budget, not a measured cable tension limit",
+    "max_command_joint_delta_deg": 25,
+    "max_command_wrist3_delta_deg": 20,
+    "minimum_scaled_jacobian_singular_value": 0.03,
+    "jacobian_characteristic_length_m": 0.4,
+    "elbow_range_deg": [
+      10,
+      170
+    ],
+    "wrist2_range_deg": [
+      -170,
+      -10
+    ],
+    "path_joint_step_rad": 0.005,
+    "end_parking": "return to original joint angles with no added turns; must be connected and checked",
+    "user_approved_resume_after_fix": true,
+    "minimum_nonadjacent_self_clearance_m": 0.04,
+    "near_joint_clearance_m": {
+      "base_link | upper_arm_link": 0.012,
+      "wrist_1_link | wrist_3_link": 0.015,
+      "forearm_link | wrist_2_link": 0.03
+    },
+    "self_clearance_note": "40 mm for independent moving arm/tool/environment pairs. Near-joint housing clearances are explicitly checked at their fixed assembly thresholds, not silently excluded. Original adjacent and same-weld assembly exclusions retained.",
+    "minimum_environment_clearance_m": 0.04,
+    "collision_engine": "MuJoCo 3.2.5 native GJK; ccd_iterations=200; ccd_tolerance=1e-8"
+  },
+  "required_clearance_mm": 40,
+  "clearance_validation": "SERVER_RUN/reports/native_distance_validation_40mm.json",
+  "minimum_nonadjacent_self_clearance_mm": 40.00141488312775,
+  "minimum_environment_clearance_mm": 40.60890284126329,
+  "controller_capture_checks": 174,
+  "controller_waypoint_checks": 278
+}

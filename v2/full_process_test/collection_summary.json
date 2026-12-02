@@ -1,0 +1,190 @@
+{
+  "status": "complete",
+  "completed_at_utc": "2026-12-02T03:16:38.481691+00:00",
+  "output_root": "server-only full_process_test",
+  "phases": {
+    "objects": {
+      "status": "passed",
+      "views": 452,
+      "scan_path": "objects/scan",
+      "cameras": {
+        "wrist": {
+          "frames": 452,
+          "color_pngs": 452,
+          "depth_pngs": 452,
+          "bytes": 707524389,
+          "extrinsics_status": "existing_handeye_locally_verified"
+        },
+        "fixed": {
+          "frames": 452,
+          "color_pngs": 452,
+          "depth_pngs": 452,
+          "bytes": 705315494,
+          "extrinsics_status": "not_calibrated"
+        }
+      },
+      "state_rows": 452,
+      "total_pngs": 1808,
+      "index_and_filenames_complete": true,
+      "all_file_sizes_match_capture_records": true,
+      "transfer_hashes": "verified at each write; no redundant full reread",
+      "png_shapes_and_dtypes": "verified at each write",
+      "versions": {
+        "original_v1": 27,
+        "bounded_v2": 251,
+        "bounded_v4": 174
+      },
+      "target_counts": {
+        "green_cube": 80,
+        "green_button": 70,
+        "red_cube": 79,
+        "yellow_button": 83,
+        "yellow_cube": 74,
+        "green_plate": 66
+      },
+      "maximum_joint_error_deg": 0.008045130697596492,
+      "maximum_camera_position_error_mm": 0.13385792953289616,
+      "maximum_camera_rotation_error_deg": 0.014087898391154983,
+      "hardware_synchronized": false,
+      "lighting_probe_present": true,
+      "completed_at_utc": "2026-12-02T03:16:38.481691+00:00"
+    },
+    "background": {
+      "status": "passed",
+      "views": 300,
+      "scan_path": "background/scan",
+      "cameras": {
+        "wrist": {
+          "frames": 300,
+          "color_pngs": 300,
+          "depth_pngs": 300,
+          "bytes": 457311259,
+          "extrinsics_status": "existing_handeye_locally_verified"
+        },
+        "fixed": {
+          "frames": 300,
+          "color_pngs": 300,
+          "depth_pngs": 300,
+          "bytes": 451468371,
+          "extrinsics_status": "not_calibrated"
+        }
+      },
+      "state_rows": 300,
+      "total_pngs": 1200,
+      "index_and_filenames_complete": true,
+      "all_file_sizes_match_capture_records": true,
+      "transfer_hashes": "verified at each write; no redundant full reread",
+      "png_shapes_and_dtypes": "verified at each write",
+      "versions": {
+        "background_300_bounded_v5": 300
+      },
+      "target_counts": {
+        "operation_area": 195,
+        "observed_table": 27,
+        "wood_table": 30,
+        "peripheral_context": 12,
+        "table_bracket": 5,
+        "camera_fixture": 7,
+        "robot_bench": 24
+      },
+      "maximum_joint_error_deg": 0.0038530525685575544,
+      "maximum_camera_position_error_mm": 0.05076737436761265,
+      "maximum_camera_rotation_error_deg": 0.005250244832807375,
+      "hardware_synchronized": false,
+      "lighting_probe_present": false,
+      "completed_at_utc": "2026-12-02T03:16:38.481691+00:00"
+    }
+  },
+  "total_camera_views_per_camera": 752,
+  "total_color_pngs": 1504,
+  "total_depth_pngs": 1504,
+  "total_pngs": 3008,
+  "current_policy": {
+    "version": "bounded_40mm_nativeccd_v4",
+    "speed_rad_s": 0.6666666666666666,
+    "acceleration_rad_s2": 0.9333333333333332,
+    "first_move_speed_rad_s": 0.3333333333333333,
+    "wrist3_reference_rad": -0.36762887636293584,
+    "max_wrist3_offset_deg": 150,
+    "reference_note": "joint angle at collection start; this is a software excursion budget, not a measured cable tension limit",
+    "max_command_joint_delta_deg": 25,
+    "max_command_wrist3_delta_deg": 20,
+    "minimum_scaled_jacobian_singular_value": 0.03,
+    "jacobian_characteristic_length_m": 0.4,
+    "elbow_range_deg": [
+      10,
+      170
+    ],
+    "wrist2_range_deg": [
+      -170,
+      -10
+    ],
+    "path_joint_step_rad": 0.005,
+    "end_parking": "return to original joint angles with no added turns; must be connected and checked",
+    "user_approved_resume_after_fix": true,
+    "minimum_nonadjacent_self_clearance_m": 0.04,
+    "near_joint_clearance_m": {
+      "base_link | upper_arm_link": 0.012,
+      "wrist_1_link | wrist_3_link": 0.015,
+      "forearm_link | wrist_2_link": 0.03
+    },
+    "self_clearance_note": "40 mm for independent moving arm/tool/environment pairs. Near-joint housing clearances are explicitly checked at their fixed assembly thresholds, not silently excluded. Original adjacent and same-weld assembly exclusions retained.",
+    "minimum_environment_clearance_m": 0.04,
+    "collision_engine": "MuJoCo 3.2.5 native GJK; ccd_iterations=200; ccd_tolerance=1e-8"
+  },
+  "robot_parked": true,
+  "parking_joint_error_rad": 2.7254223823547363e-05,
+  "robot_end_state": {
+    "state": {
+      "q_rad": [
+        1.071210265159607,
+        -1.3234889668277283,
+        1.5188787619220179,
+        -1.7244178257384242,
+        -1.588722054158346,
+        -0.36761361757387334
+      ],
+      "qd_rad_s": [
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "tcp_base_m_rad": [
+        -0.1650999428625309,
+        -0.5759350904359366,
+        0.3948656578307078,
+        -0.20619570892222072,
+        -3.131771173235383,
+        -0.07214123081785598
+      ],
+      "tcp_speed_m_rad_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "safety_mode": 1,
+      "robot_mode": 7,
+      "robot_time_s": 3193.4809999999998,
+      "rtde_connected": true,
+      "host_read_start_ns": 1796181401667506821,
+      "host_read_end_ns": 1796181401667528743
+    },
+    "dashboard": {
+      "is in remote control": "true",
+      "safetystatus": "Safetystatus: NORMAL",
+      "running": "Program running: false"
+    },
+    "motion_count": 1199
+  },
+  "additional_camera_winding_turns_at_park": 0,
+  "fixed_camera_extrinsics": "not calibrated; stored as null",
+  "wrist_camera_extrinsics": "existing hand-eye locally verified; measured poses recorded for every view",
+  "background_execution_errors": 0,
+  "publication_note": "Derived completed-run evidence. Raw frames and runtime approvals stay on server. Final policy was introduced during recovery; it was not applied retroactively to all earlier frames."
+}

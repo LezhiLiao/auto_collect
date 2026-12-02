@@ -1,0 +1,37 @@
+{
+  "status": "offline_and_controller_checks_passed",
+  "captures": 300,
+  "path_samples": 37033,
+  "waypoints": 590,
+  "minimum_scaled_singular_value": 0.035228068623953945,
+  "maximum_joint_command_deg": 24.96950324293978,
+  "wrist3_offset_range_deg": [
+    -113.20699772671485,
+    126.80504923436494
+  ],
+  "parking_added_turns": 0,
+  "region_counts": {
+    "operation_area": 195,
+    "observed_table": 27,
+    "wood_table": 30,
+    "peripheral_context": 12,
+    "table_bracket": 5,
+    "camera_fixture": 7,
+    "robot_bench": 24
+  },
+  "estimated_motion_plus_settle_min": 12.215031774501957,
+  "plan_sha256": "cd55ae5dc95aa33c7bef817890ea8387917642b075cf44f4471f1659c955a02f",
+  "required_clearance_mm": 40,
+  "requires_before_execution": [
+    "user removes six target objects and confirms",
+    "observe cleared scene and verify fixtures/reference unchanged",
+    "measure actual start; check/update only its connection if necessary",
+    "controller IK and safety validation",
+    "user confirms this background trajectory"
+  ],
+  "actual_start_delta_rad": 0.002141132950782776,
+  "provisional_plan_sha256": "73df7d29dcff81b60192c69fb3abc32d3b6ae92071603bd6cc94230f9d5c06cc",
+  "controller_capture_checks": 300,
+  "controller_waypoint_checks": 591,
+  "scene_model_sha256": "0f1576b6667f200f50814151fa2a1a5f33e3454c20c4c1e27e26f648ed8db6b4"
+}

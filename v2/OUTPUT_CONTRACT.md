@@ -1,69 +1,43 @@
-# v2 输出约定草案
+# v2 输出约定
 
-本次核对的真实样例：
-/data/user/TwinAligner/demo/auto_recons/collected_data/10_29_object_scan_1000
-
-该目录是一组扫描数据，内部 wrist 与 fixed 是两路相机。两路各 1000 张 RGB 和 1000 张 depth。不能把两台相机误解为物体/背景两组。
-
-计划目录如下（不是已经生成的采集结果）：
+objects和background是两个独立静态布局，wrist/fixed是每个布局内的相机角色。本轮已实际生成：
 
 ```text
-runs/<run_id>/
-  config.snapshot.yaml
-  resolved_config.json
-  calibration/
-    registration_report.json
-  objects/
+full_process_test/
+  config.yaml
+  calibration/registration_report.json
+  objects/                       # background/结构相同
+    config_snapshot.yaml
+    scene_snapshot.json
+    review_record.json
     planned_trajectory.json
     plan_check_report.json
-    review_record.json
-    trajectory.json
-    scene_snapshot.json
+    trajectory.json              # 实测状态计算的相机位姿
     scan/
-      states.jsonl
       summary.json
+      states.jsonl
+      samples/000000.json ...
       wrist/{color/,depth/,meta.json,index.csv}
       fixed/{color/,depth/,meta.json,index.csv}
   background/
-    planned_trajectory.json
-    plan_check_report.json
-    review_record.json
-    trajectory.json
-    scene_snapshot.json
-    scan/
-      states.jsonl
-      summary.json
-      wrist/{color/,depth/,meta.json,index.csv}
-      fixed/{color/,depth/,meta.json,index.csv}
-  lighting/
+    clearance_record.json
+    scene_model_update.json
+    ...
   reports/
+  collection_summary.json
   run_status.json
 ```
 
-review_record.json记录当前阶段确认及其对应计划、场景、标定、模型和实时起点检查版本。背景阶段另存清场证据；清场信号与轨迹确认分别记录。
+每个scan/对应参考数据10_29_object_scan_1000的一组扫描。编号、RGB PNG、uint16 optical-Z depth与深度米制系数保持兼容；保存独立color/depth内参、畸变、depth-to-color外参以及是否对齐。原始深度未对齐，不能直接用RGB内参投影。
 
-每个阶段的 scan/ 对应用户指定样例的根目录；沿用已有工程 objects/background + scan 布局。两个阶段是不同静态场景，分别重建，保留共同 robot_base/scene 标定便于后续对齐。
+index.csv保存帧号、设备/主机时间及可读曝光/增益；states.jsonl保存对应stop、前后实测关节/TCP/速度/时间。源帧号在相机重启后可重置，连续输出frame编号不应混为硬件计数。没有硬件同步，保留时钟域和实际时间；缺失值不伪造。
 
-与真实样例兼容时必须保留：
-- PNG 编号、原始 RGB 与 uint16 optical-Z depth、深度米制系数。
-- 每路 color/depth 的独立内参/畸变模型及 depth_to_color 外参、是否对齐。
-- index.csv 的帧号、主机与设备时间、曝光/增益等实际可读值；缺失值保持缺失。
-- states.jsonl 的 stop 与图像对应、实测 state_before/state_after、关节/TCP/速度及时间。
-- summary.json 的完整性、数量和完成状态，并明确标定有效性。
-- 实际相机位姿、坐标约定、设备身份、安装与标定来源，计划值和实测值分开。
-- 曝光窗口若只能保守估计，明确标注估计方法、时钟域及不确定性；不得伪造硬件同步。
+T_A_B将B变到A。光学相机+X右、+Y下、+Z前。T_base_camera由对应实际父刚体位姿和手眼计算，不是计划值，也不是独立视觉真值。controller TCP、法兰和wrist_3_link明确区分。
 
-核对到的历史事实：
-- wrist: RealSense D405；fixed: RealSense D435I。身份与分辨率只是样例事实，不是当前绑定。
-- 两路 capture_params.align_depth_to_color 均为 false；fixed 的 RGB/depth 分辨率不同。
-- 样例 summary 的 extrinsics_status 为 not_calibrated；T_tcp_wrist_camera 和 T_base_fixed_camera 为 null。
-- 样例保留了实测关节/TCP及速度与曝光前后状态。这些不能在 v2 中为了“只输出图片”而丢弃。
+本轮腕部T_parent_camera来源于已有标定并通过局部验证；固定相机T_base_fixed_camera=null、extrinsics_status=not_calibrated。原始数据记录设备身份；发布摘要省略序列号。状态详见 [标定说明](../docs/CALIBRATION_AND_COLMAP.md)。
 
-照明包围曝光保存到 lighting/ 并通过 manifest 引用所属布局、视点、球/半球几何和曝光；不直接混入普通重建帧序列改变静态/曝光语义。
+物体452、背景300个视点/相机，总计1504 RGB + 1504 depth PNG、752行状态。最终完成按文件/索引/大小/哈希及状态对应审计判定。写入时验证SHA256和PNG形状/类型，最终审计没有重复全量哈希。计划/实测偏差只衡量跟踪，不是绝对几何准确度。
 
-数量/时间预算与成功状态分开：
-- 预算耗尽、不可达或图像质量不合格应返回部分完成及原因。
-- 只有真实文件、元数据及对应检查通过后才标记采集完成。
-- schema/目录兼容不等于已通过下游导入器；实现时仍需用真实小样本验证。
+每阶段保存config/场景快照、计划版本/哈希和对应确认；背景另保存清场及额外布局变化。本轮物体有金属半球、背景无半球。未执行专门的光照HDR包围曝光，不把普通RGB记录说成已完成光照重建；未来lighting/输出须明确曝光/所属布局并单独审计。
 
-所有持久数据在服务器。若设备端存在，使用有界 RAM 缓冲，经服务器确认后释放；服务器断连时停止采集，禁止逐帧 SSH 或自动重连。配置与脚本放在服务器不代表服务器天然能访问另一台电脑的 USB，相机接入端点需另行建立或复用。
+持久数据和大计划在服务器，设备端仅有界RAM，经服务器写入校验确认后释放。只复用当前SSH，断线停止且不自动重连。目录格式兼容不等于已验证所有下游导入器；本轮没有运行COLMAP/3DGS。
