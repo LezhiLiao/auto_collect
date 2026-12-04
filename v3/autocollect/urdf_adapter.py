@@ -6,6 +6,7 @@ import hashlib, xml.etree.ElementTree as ET
 import numpy as np
 from scipy.spatial.transform import Rotation
 from .config import digest
+from .joint_limits import controller_bounds
 
 def transform(origin):
     T=np.eye(4)
@@ -29,6 +30,7 @@ class UrdfAdapter:
             if limit is None or j['type']=='continuous':raise ValueError('Explicit bounded joint limits required, including cable/wrist budget')
             self.lower.append(float(limit.get('lower'))+.02);self.upper.append(float(limit.get('upper'))-.02)
         self.lower=np.array(self.lower);self.upper=np.array(self.upper);self.initial_q=np.array(r['initial_q'],dtype=float)
+        self.lower,self.upper=controller_bounds(cfg,self.lower,self.upper)
         self.X=np.array(r['T_flange_camera'],dtype=float);self.components=[]
         for link in self.tree.findall('link'):
             for i,e in enumerate(link.findall('collision')):

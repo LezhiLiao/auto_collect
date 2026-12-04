@@ -44,3 +44,5 @@ robot:
 以上只是格式示例，矩阵/开度/尺寸不代表实际设备。机器人URDF不一定包含相机支架或加长手指；缺失附件必须单独补齐、记录测量或近似。对比控制器O_T_EE/F_T_EE和模型FK，验证基座/单位/零位/符号，不凭Panda、FR3或Research名称互换模型。不要忽略整个相机/线缆网格。
 
 控制并不是数值adapter的一部分。`provided_controller` worker复用指定控制机的现有会话；`managed_scripts` worker先响应configure_control任务，在服务器输出控制脚本、所需运行环境及哈希，不自行执行未授权动作。两种方式都响应同一agent事件协议，并实际验证0.7rad/s对应的加速度、jerk、实时通信和连续停稳窗口。
+
+Real adapters also require `robot.controller_joint_limits` with ordered `lower_rad`, `upper_rad`, independently verified `source`, optional `margin_rad` (default 0.02), and `robot.model_evidence.controller_joint_limits_verified: true`. The adapters intersect these bounds with model bounds before IK and reject an invalid initial state. Check the actual controller/model revision separately: identical FK does not imply identical joint limits. Never relabel reference URDF bounds as controller evidence.

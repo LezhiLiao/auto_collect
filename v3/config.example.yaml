@@ -12,6 +12,8 @@ robot:
     host: null                       # user-specified controller; existing transport only
     script_output_dir: null          # agent prepares reviewed control scripts here
     transport_policy: existing_session_only
+  controller_joint_limits: null      # real: {lower_rad: [...], upper_rad: [...], source: controller/model revision, margin_rad: 0.02}
+  model_evidence: {}                 # real: controller_joint_limits_verified plus FK/gripper/camera evidence
   geometry_verified: false          # evidence comes from adapter, not this boolean
   joint_speed_rad_s: 0.7
   acceleration_rad_s2: 1.0
