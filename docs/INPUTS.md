@@ -1,3 +1,5 @@
+> 当前v3入口为[双图+配置+GUI](../v3/README.md)，输入和控制偏好见[v3配置](../v3/config.example.yaml)。下文保留v2输入契约。
+
 # v2 输入：两张全局图 + config
 
 用户最小入口是两张同一布局的全局照片及 [配置模板](../v2/config.example.yaml)。视线分别朝机器人基座 ±X、±Y，正负由用户提供；global photo 与固定overview/fixed、腕部wrist流是不同概念。Prompt可作为额外偏好，不再是必填入口。

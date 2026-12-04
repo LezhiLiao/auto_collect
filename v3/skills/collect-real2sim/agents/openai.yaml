@@ -1,0 +1,6 @@
+interface:
+  display_name: "AutoCollect v3"
+  short_description: "Plan, review and supervise staged robot RGB-D capture"
+  default_prompt: "Use $collect-real2sim to prepare and supervise this staged RGB-D capture through the v3 GUI."
+policy:
+  allow_implicit_invocation: true

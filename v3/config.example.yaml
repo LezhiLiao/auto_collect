@@ -1,0 +1,75 @@
+version: 3
+mode: demo                         # demo never connects to hardware; real requires an agent worker
+inputs:
+  global_views: []                  # two {path, look_direction_base: +X|-X|+Y|-Y}
+  scene: examples/scene.json        # agent inference/registration artifact, not user-drawn ROI
+robot:
+  urdf_dir: null                    # optional: explicit model asset directory
+  urdf_file: null
+  adapter: null                     # real: file.py:factory, pure numerical adapter (see docs/ADAPTER.md)
+  control:
+    mode: provided_controller        # provided_controller | managed_scripts
+    host: null                       # user-specified controller; existing transport only
+    script_output_dir: null          # agent prepares reviewed control scripts here
+    transport_policy: existing_session_only
+  geometry_verified: false          # evidence comes from adapter, not this boolean
+  joint_speed_rad_s: 0.7
+  acceleration_rad_s2: 1.0
+  jerk_rad_s3: 10.0
+camera:
+  exposure_us: 10000
+  gain: 16
+  white_balance_k: 4600
+  auto_exposure: false
+  auto_white_balance: false
+  exposure_policy: test_then_lock
+  exposure_candidates_us: [33000, 12000, 10000, 8000, 6000]
+  max_white_clip_fraction: 0.01
+  max_channel_clip_fraction: 0.05
+  min_depth_fraction: 0.4
+  partial_depth_policy: flag
+  usable_view: null                 # measured in hand-eye stage, bound to serial/stream/mount/hash
+planning:
+  target_seconds: 180
+  max_seconds: 300
+  position_tolerance_m: 0.01
+  orientation_tolerance_deg: 8
+  height_tolerance_m: 0.01
+  lateral_flexibility_m: 0.03
+  min_scaled_sigma: 0.03
+  dense_step_rad: 0.004
+  max_ik_seeds: 2
+  local_repair_attempts: 12
+  clearance_m: 0.04
+  objects:
+    count: 90
+    layers_m: [0.05, 0.15, 0.25]
+    height_reference: gripper_collision_lowest_z_minus_object_top_z
+    layer_weights: [1, 1, 1]
+    azimuth_span_deg: 300
+  background:
+    count: 300
+    operation_ratio: 0.60
+    context_ratio: 0.40
+    view_types: {high_global: 0.30, low_detail: 0.45, extreme: 0.25}
+    height_m: {high_global: 0.65, low_detail: 0.25, extreme: 0.40}
+    tilt_from_vertical_deg: {high_global: 15, low_detail: 35, extreme: 70}
+    min_known_region_views: 1
+capture:
+  mode: settled_fast
+  synchronized_joints: true
+  settle_window_s: 0.10
+  discard_frames_after_stop: 2
+  selection_frames: 2
+  async_upload: true
+  max_inflight_frames: 2
+  note: Motion uses up to 0.7rad/s; acceleration and jerk remain independently validated.
+workflow:
+  require_plan_review: true          # explicit user authorization can bind an exact plan without repeated prompts
+  overlap_object_planning_with_handeye: true
+  overlap_background_planning_with_objects: true
+verifier:
+  stalled_seconds: 30
+  heartbeat_seconds: 10
+  max_checked_resume_attempts: 1
+  physical_error_keywords: [cable, taut, contact, collision, reflex, force, 线缆, 拉拽, 碰撞]
