@@ -1,3 +1,19 @@
+# AutoCollect v3
+
+当前版本：[v3 GUI、配置和agent流程](v3/README.md)。支持5/15/25cm物体层、60/40背景配额、3–5分钟规划预算、两种控制配置、0.7rad/s上限、独立轨迹审核与采集中断交互。
+
+```bash
+cd v3
+python -m pip install -r requirements.txt
+python -m autocollect serve --data-dir /absolute/server/run-directory
+```
+
+默认DEMO不会连接硬件；实机由附着agent对接当前控制后端。测试、GUI和实机边界见[v3验证记录](v3/docs/VALIDATION.md)，可复用[skill](v3/skills/collect-real2sim/SKILL.md)。
+
+---
+
+## 历史 v2 实机流程
+
 # AutoCollect v2
 
 **两张全局图 + 简短config → 小范围手眼校验/场景配准 → 确认后采集物体 → 清场并确认后采集背景 → 停车审计。**

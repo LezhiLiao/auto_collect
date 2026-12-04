@@ -9,3 +9,8 @@ This is the standalone private auto_collect project. Never change visibility to 
 ## Current v2 workflow
 
 Use v2/WORKFLOW.md and v2/config.example.yaml. Inputs are two directed global photos plus config; registration precedes separately user-confirmed object and cleared-background capture. Current background budget is 300 views with overlap retained. The completed physical test recorded 452 object and 300 background views per camera. Use clearance_mm: 40 and the bounded motion/cable policy documented in v2/WORKFLOW.md. v2/full_process_test/source is an environment-dependent source archive: never import its hardware modules for tests. Offline plans and historical executors do not imply live authorization. Updates to documentation, skills and publishing must not command hardware.
+
+
+## Maintained v3 workflow
+
+For current pipeline development use v3/README.md, v3/AGENTS.md and v3/skills/collect-real2sim/SKILL.md. Object layers default5/15/25cm lowest-gripper-to-object-top; background60/40 operation/context with high/global,low/detail,extreme views. Planning target180s,max300s. Keep sequential hardware phases while overlapping dependency-ready numerical planning. GUI and tests must never command hardware; real mode requires current agent/backend evidence. Preserve v2 provenance and all existing datasets.

@@ -41,3 +41,8 @@ __pycache__/
 /v2/full_process_test/reports/
 /v2/full_process_test/*.jpg
 /v2/full_process_test/*.html
+
+# v3 runtime remains server-only
+/v3/runs/
+/v3_runs/
+/v3/**/access.token

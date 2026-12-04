@@ -1,23 +1,28 @@
 [
   {
+    "path": ".agents/skills/collect-real2sim/SKILL.md",
+    "sha256": "fe08813a8f496ad77568fce78ec922077a03d01af956d5296802b04eba69e817",
+    "bytes": 361
+  },
+  {
     "path": ".env.example",
     "sha256": "e871fbda4d1ef41e12286e79ef430bc0a7794172d26552b8e7756af4a7e2c59a",
     "bytes": 263
   },
   {
     "path": ".github/workflows/offline-tests.yml",
-    "sha256": "74f01e3e8fd7faf34bb44aa7791955cb17592a1d740641662185ef99299eb0d3",
-    "bytes": 439
+    "sha256": "28a0089d408c6c7491dc9e6000c4770ad5f04cf8177b82a58cc16094220ad909",
+    "bytes": 566
   },
   {
     "path": ".gitignore",
-    "sha256": "249d905d818d62405389830b90373dea013e795413f3cd78265eca16516704bb",
-    "bytes": 680
+    "sha256": "a3077fdefa4c72acfa1b4ac993541d45a412760f4d689743afc6a68aa164add9",
+    "bytes": 754
   },
   {
     "path": "AGENTS.md",
-    "sha256": "b046dbe8b65893095c83a4aad97436a0df7b4b009c1fc97b1ae4d847400579b2",
-    "bytes": 2106
+    "sha256": "4b8253699c310423498b5d54b733e79a9fceba967a0595a0cafc83da0ee47681",
+    "bytes": 2638
   },
   {
     "path": "DATA_CONTRACT.md",
@@ -26,8 +31,8 @@
   },
   {
     "path": "README.md",
-    "sha256": "9cc79604901eb865c9321e0990e55c0d9af22036e3d864a1541cd6b28e03feaa",
-    "bytes": 3388
+    "sha256": "6b1d414ac1004bbe63546b044a11dfa82827fb1021a92724bfc17ee9213085be",
+    "bytes": 3995
   },
   {
     "path": "configs/green_button.usda",
@@ -66,8 +71,8 @@
   },
   {
     "path": "docs/INPUTS.md",
-    "sha256": "521f09f0f91888c6ac9fb4803243e6c1cf87de75187a0ea51a50881e8073dbf1",
-    "bytes": 2298
+    "sha256": "1710f8baccce91ae17de59c2de470ecab2a828fc985532945c2ab88846715702",
+    "bytes": 2451
   },
   {
     "path": "docs/REAL_CAPTURE.md",
@@ -1008,5 +1013,170 @@
     "path": "v2/test3/scripts/validate_ik.py",
     "sha256": "7b321a7fa4edf819ec401ad78bffbc24155ccb9b959b1168d2389366ca337c06",
     "bytes": 5888
+  },
+  {
+    "path": "v3/.gitignore",
+    "sha256": "d5892902ddc8e05c3a6f371e3174a96cb2b2beac3cec8e7f3c653f9aab514a95",
+    "bytes": 50
+  },
+  {
+    "path": "v3/AGENTS.md",
+    "sha256": "25d8cda9ac2fe05b22b3e525a43d59674a426abbe3d6ff01e37da4bbe039d0fa",
+    "bytes": 1586
+  },
+  {
+    "path": "v3/README.md",
+    "sha256": "a48b49f658d3a356acaf42fe838c387453eef60078dd8b3de9d03feec87a5941",
+    "bytes": 6117
+  },
+  {
+    "path": "v3/autocollect/__init__.py",
+    "sha256": "12327b877b93e8af8305f5ef8d3f35ad79e7c0ead91f0163aa8323acdbe29e77",
+    "bytes": 106
+  },
+  {
+    "path": "v3/autocollect/__main__.py",
+    "sha256": "58132cedfff4d7619635ca2b460db4b4a2c5a52e319d598d67c3d25e534a637a",
+    "bytes": 1340
+  },
+  {
+    "path": "v3/autocollect/camera.py",
+    "sha256": "29202a6ad4a5406826eb928cf1405399fa4a7fe71f0f495aff53150c23c83dde",
+    "bytes": 1780
+  },
+  {
+    "path": "v3/autocollect/config.py",
+    "sha256": "d925f139678364a7c067010ce479a04dc380ce88d2899da38dcf11363248e055",
+    "bytes": 4223
+  },
+  {
+    "path": "v3/autocollect/driver.py",
+    "sha256": "1d734ffc8dff94331ddb40401762c78c078db6fd44be3abc10df32b8c2c85236",
+    "bytes": 4946
+  },
+  {
+    "path": "v3/autocollect/engine.py",
+    "sha256": "6af49dacc062cc5e41a7609de4fbbc1861ae3d6fe6dc1bc0492a5ed4f483004c",
+    "bytes": 14614
+  },
+  {
+    "path": "v3/autocollect/observations.py",
+    "sha256": "77c5b1a9e997bb9445f134d5a670a876f9b21e27c68cf99ce4c69fe130fd57d0",
+    "bytes": 5459
+  },
+  {
+    "path": "v3/autocollect/planner.py",
+    "sha256": "ddc334ff8d6bc74cacbf9f20030d9eb85b7be0c87dfff6d35ddecb2875c208c7",
+    "bytes": 13237
+  },
+  {
+    "path": "v3/autocollect/server.py",
+    "sha256": "5bbb2f9eb80ac0ddd020b388050d9f7e3a62172ebc85ef16631f6d2ad6891471",
+    "bytes": 9146
+  },
+  {
+    "path": "v3/autocollect/urdf_adapter.py",
+    "sha256": "6bab7d866c4affe0ccc3995f313b515b8c3d783855f0f013defa3b2b5da9dbc8",
+    "bytes": 10898
+  },
+  {
+    "path": "v3/autocollect/v2_franka_adapter.py",
+    "sha256": "9ea0ad1138f46fd13024dc098fda266ca0475859eae3472020812465d90b898b",
+    "bytes": 4285
+  },
+  {
+    "path": "v3/autocollect/verifier.py",
+    "sha256": "930bb74748b080a964991d786100fca855050275a6c93d6625608fe607b7a659",
+    "bytes": 6704
+  },
+  {
+    "path": "v3/config.example.yaml",
+    "sha256": "fef2b1ee16205ca3af334ba1c4c72327290f54b4741ccf1f87d7dc613a08326d",
+    "bytes": 2863
+  },
+  {
+    "path": "v3/docs/ADAPTER.md",
+    "sha256": "485d35a3432a76aa7b2873fe053b4d795c4b9de168d836677799990000bcd76c",
+    "bytes": 3041
+  },
+  {
+    "path": "v3/docs/AGENT_PROTOCOL.md",
+    "sha256": "8b7332a8961968c0b5d248494d42506af1dc4014d85d49e61b74853201af1f33",
+    "bytes": 465
+  },
+  {
+    "path": "v3/docs/VALIDATION.md",
+    "sha256": "b238669be86b1d1ecbd7f8c8f016f2eefaafec7e01fa9d431cbcc6cbeaf33a70",
+    "bytes": 1451
+  },
+  {
+    "path": "v3/docs/gui.png",
+    "sha256": "454fe01e789ca159bd36e7ab6ab1ddbd87e75424fea395ac1fe1121fcc2f2c71",
+    "bytes": 282286
+  },
+  {
+    "path": "v3/examples/scene.json",
+    "sha256": "f21320dec9dbbdfa9eb712462a10cc2912a3a3f7799fdb287cf0e9c802a38fe0",
+    "bytes": 720
+  },
+  {
+    "path": "v3/install_skill.py",
+    "sha256": "c9bcca2991d48d3fd18ac6fbb26d21a451fdb55a26b47d4b1cf5138bc17e9fdf",
+    "bytes": 718
+  },
+  {
+    "path": "v3/requirements-urdf.txt",
+    "sha256": "e47391c4ce34d8cf5c247243ed2cf28f774a4f94b142c70d16b898db23208af8",
+    "bytes": 51
+  },
+  {
+    "path": "v3/requirements.txt",
+    "sha256": "1fae874aeba9f142d7b8d5f2f31f8fed6e6ba3c7d15f3ac547d686e8f3558a7c",
+    "bytes": 76
+  },
+  {
+    "path": "v3/skills/collect-real2sim/SKILL.md",
+    "sha256": "8cec243fc388be311d0d85531ebc55e78b90205506f3e8898622851f367f97bf",
+    "bytes": 3928
+  },
+  {
+    "path": "v3/skills/collect-real2sim/agents/openai.yaml",
+    "sha256": "7a43426b5989d452aa96f051b5ca621e6186b067245eb2027c7ed4906f7cf91b",
+    "bytes": 276
+  },
+  {
+    "path": "v3/skills/collect-real2sim/references/protocol.md",
+    "sha256": "44cb77372cc84168eb29bf09c3b57529723c812b5c8f3c427b23c04c268883ab",
+    "bytes": 8303
+  },
+  {
+    "path": "v3/tests/test_v3.py",
+    "sha256": "aa05e5a2c4311f0ab1467e79177192de6fac266871a85d4599eecf6e916f42c5",
+    "bytes": 6322
+  },
+  {
+    "path": "v3/tests/test_v3_camera_urdf.py",
+    "sha256": "c0a9b863f78deb694cd46bc66fde594af97a1c48a44f4491ec64e038c3698618",
+    "bytes": 2893
+  },
+  {
+    "path": "v3/tests/test_v3_http.py",
+    "sha256": "eac728bea090b3f672f3bfa602ab38f00ad05185f042a61bbda7b0c5dfd99b3e",
+    "bytes": 3465
+  },
+  {
+    "path": "v3/web/app.js",
+    "sha256": "3663dafb43fe9975bfb6c772bbc9e2e8c85754eec82315741598efb770d5c103",
+    "bytes": 8624
+  },
+  {
+    "path": "v3/web/index.html",
+    "sha256": "1e272be63f625743fc1f1a52d56e238f6c1fa4b89a09e60a2843f998835379d6",
+    "bytes": 4928
+  },
+  {
+    "path": "v3/web/style.css",
+    "sha256": "0992e72ab02d17406a6d32095d2e720832dfd71ad7baf9659a02e3f19061c90f",
+    "bytes": 5610
   }
 ]
