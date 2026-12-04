@@ -5,11 +5,13 @@ import hashlib,importlib,threading,sys
 from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
+from .joint_limits import controller_bounds
 _LOCK=threading.RLock()
 class Adapter:
     def __init__(self,cfg):
         root=Path(cfg['robot']['geometry_root']).resolve();sys.path.insert(0,str(root/'scripts'))
         self.model=importlib.import_module('detailed_franka_geometry');self.scene_module=importlib.import_module('detailed_scan_geometry');self.initial_q=np.array(cfg['robot']['initial_q']);self.lower=self.model.LOW.copy();self.upper=self.model.HIGH.copy()
+        self.lower,self.upper=controller_bounds(cfg,self.lower,self.upper)
         with _LOCK:self.geometry=self.scene_module.ScanGeometry()
         self.original_scene=dict(self.scene_module.SCENE);self.cfg=cfg
         evidence=cfg['robot'].get('model_evidence',{});self.geometry_verified=all(evidence.get(x) is True for x in ['controller_fk_verified','gripper_verified','camera_mount_verified'])
@@ -18,7 +20,7 @@ class Adapter:
         urdf=Path(self.model.SOURCE)
         for p in urdf.rglob('*'):
             if p.is_file() and p.suffix.lower() in ['.urdf','.srdf','.stl','.glb']:self.hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
-    def identity(self):return {'kind':'validated_v2_franka_cad','assets':self.hashes,'initial_q':self.initial_q.tolist(),'tool_components':list(self.geometry.names)}
+    def identity(self):return {'kind':'validated_v2_franka_cad','assets':self.hashes,'initial_q':self.initial_q.tolist(),'effective_lower':self.lower.tolist(),'effective_upper':self.upper.tolist(),'controller_limits':self.cfg['robot'].get('controller_joint_limits'),'tool_components':list(self.geometry.names)}
     def fk(self,q):return self.model.fk(q)[-1]@self.model.X
     def ik(self,T,seed,position_tolerance,orientation_tolerance):
         q=np.clip(np.array(seed,dtype=float),self.lower,self.upper)

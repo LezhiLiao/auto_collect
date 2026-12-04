@@ -26,4 +26,6 @@ class Cad(unittest.TestCase):
             self.assertEqual(len(a.preview(np.zeros(6))['collision_boxes']),6)
             from autocollect.planner import adapter_for
             cfg['mode']='real';cfg['robot']['adapter']=str(ROOT/'autocollect/urdf_adapter.py')+':create';cfg['robot']['model_evidence']={'controller_fk_verified':True,'gripper_verified':True,'camera_mount_verified':True}
-            self.assertTrue(adapter_for(cfg).geometry_verified)
+            with self.assertRaisesRegex(ValueError,'controller_joint_limits'):adapter_for(cfg)
+            cfg['robot']['controller_joint_limits']={'lower_rad':[-2.]*6,'upper_rad':[2.]*6,'source':'fixture controller spec'};cfg['robot']['model_evidence']['controller_joint_limits_verified']=True
+            verified=adapter_for(cfg);self.assertTrue(verified.geometry_verified);np.testing.assert_allclose(verified.lower,[-1.98]*6)
