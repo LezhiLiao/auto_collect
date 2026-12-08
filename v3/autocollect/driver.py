@@ -7,9 +7,33 @@ class AgentDriver:
     def __init__(self,run):self.run=run
     def call(self,kind,payload,on_event=None):
         task=self.run.add_task(kind,payload)
-        last_progress=time.monotonic();motion_until=0.
+        try:return self.wait_task(task,kind,on_event)
+        except BaseException as exc:
+            with self.run.condition:
+                task['cancel_requested']=True
+                self.run.emit('task_cancel_requested',{'task_id':task['id'],'reason':str(exc),'physical_state':'unknown_until_worker_ack'})
+                self.run.condition.notify_all()
+            raise
+    def wait_task(self,task,kind,on_event):
+        last_progress=time.monotonic();motion_until=0.;started=time.monotonic()
+        workflow=self.run.cfg['workflow']
+        limits={'preflight':workflow.get('startup_max_seconds',60),'configure_control':workflow.get('startup_max_seconds',60),
+                'infer_scene':workflow.get('scene_max_seconds',60),'register_scene':workflow.get('scene_max_seconds',60),
+                'handeye':workflow.get('handeye_max_seconds',180),'prepare_execution':60,'inspect_background':60,'diagnose_resume':60}
+        limit=limits.get(kind)
+        if kind in ('preflight','configure_control') and self.run.startup_deadline is not None:
+            limit=max(0,min(limit,self.run.startup_deadline-time.monotonic()))
+
         with self.run.condition:
             while task['status'] not in ('completed','failed'):
+                age=time.monotonic()-started
+                reason=None
+                if task['status']=='queued' and age>workflow.get('task_queue_max_seconds',60):reason='No worker claimed task before queue deadline'
+                elif limit is not None and age>limit:reason=f'{kind} exceeded {limit}s stage budget'
+                if reason:
+                    task['cancel_requested']=True;task.update(status='failed',error=reason)
+                    self.run.emit('stage_timeout',{'task_id':task['id'],'kind':kind,'error':reason,'physical_state':'unknown_until_worker_ack'})
+                    raise TimeoutError(reason)
                 if self.run.stop_requested:
                     task['cancel_requested']=True;self.run.emit('stop_requested',{'task_id':task['id'],'robot_state':'unknown_until_worker_ack'})
                     raise InterruptedError('Stop requested; worker must acknowledge physical stop. No new commands will be scheduled.')
@@ -56,6 +80,6 @@ class DemoDriver:
                 for name,folder,a in [('color.png','color',color),('depth.png','depth',depth)]:
                     raw=cv2.imencode('.png',a)[1].tobytes();(d/f'scan/wrist/{folder}/{i:06d}.png').write_bytes(raw);files[name]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
                 m={'index':i,'plan_sha256':plan['plan_hash'],'synthetic_fixture':True,'files':files,'T_base_camera':plan['views'][i]['T_base_camera']};(d/f'scan/samples/{i:06d}.json').write_text(json.dumps(m))
-                cb({'type':'progress','committed':i+1,'expected':count,'mode':'demo'});time.sleep(.005)
+                cb({'type':'progress','committed':i+1,'expected':count,'view_id':plan['views'][i].get('view_id'),'mode':'demo'});time.sleep(.005)
             return {'status':'completed','parked_idle':True,'committed':count,'plan_hash':plan['plan_hash']}
         raise ValueError('Unknown demo task '+kind)

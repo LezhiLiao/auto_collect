@@ -26,7 +26,14 @@ class Application:
             except (ValueError,KeyError,FileNotFoundError):continue
     def create(self,body):
         cfg=load(data=yaml.safe_load(body['config_yaml']))
-        override=body.get('overrides',{});cfg['mode']=override.get('mode',cfg['mode']);cfg['robot']['control']['mode']=override.get('control_mode',cfg['robot']['control']['mode']);cfg['robot']['control']['host']=override.get('control_host',cfg['robot']['control']['host']);cfg['robot']['joint_speed_rad_s']=float(override.get('speed',cfg['robot']['joint_speed_rad_s']));cfg=load(data=cfg);scene=body.get('scene')
+        override=body.get('overrides',{});cfg['mode']=override.get('mode',cfg['mode']);cfg['robot']['control']['mode']=override.get('control_mode',cfg['robot']['control']['mode']);cfg['robot']['control']['host']=override.get('control_host',cfg['robot']['control']['host']);cfg['robot']['joint_speed_rad_s']=float(override.get('speed',cfg['robot']['joint_speed_rad_s']));cfg['robot']['setup']=override.get('robot_setup',cfg['robot'].get('setup','single'))
+        for phase,key in [('objects','object_images'),('background','background_images')]:
+            if key in override:cfg['planning'][phase]['count']=override[key]
+        if 'focus_ratio' in override:
+            cfg['planning']['background']['operation_ratio']=override['focus_ratio'];cfg['planning']['background']['context_ratio']=1-override['focus_ratio']
+        if 'background_include' in override:cfg['planning']['background']['include']=override['background_include']
+        if 'target_minutes' in override:cfg['workflow']['target_seconds']=override['target_minutes']*60
+        cfg=load(data=cfg);scene=body.get('scene')
         if scene is None:
             scene=({'objects':[],'operation_regions':[],'context_regions':[],'table':{},'keepouts':[],'inference_pending':True} if cfg['mode']=='real' else json.loads((ROOT/'examples/scene.json').read_text()))
         for k in ['objects','operation_regions','context_regions','table','keepouts']:
@@ -60,20 +67,23 @@ class Handler(BaseHTTPRequestHandler):
             name='index.html' if path=='/' else path[1:];typ={'index.html':'text/html; charset=utf-8','app.js':'text/javascript','style.css':'text/css'}[name];return self.send(200,(ROOT/'web'/name).read_bytes(),typ)
         if not self.authenticated():return self.send(401,{'error':'Enter access token'})
         try:
-            if path=='/api/config':return self.send(200,{'yaml':(ROOT/'config.example.yaml').read_text()})
+            if path=='/api/config':return self.send(200,{'yaml':(ROOT/'config.example.yaml').read_text(),'resolved':load()})
             if path=='/api/runs':return self.send(200,{'runs':[{'id':r.id,'state':r.state,'mode':r.cfg['mode']} for r in app.runs.values()]})
             if path=='/api/agent/next':
                 with app.lock:
+                    query=parse_qs(urlsplit(self.path).query);wanted=query.get('run_id',[None])[0];kinds=query.get('kinds',[''])[0].split(',')
                     for run in list(app.runs.values()):
+                        if wanted and run.id!=wanted:continue
+                        if getattr(run,'stop_requested',False):continue
                         with run.condition:
                             for t in run.tasks:
-                                if t['status']=='queued':
-                                    t['status']='running';t['heartbeat']=time.monotonic();t['claimed_at']=t['heartbeat'];return self.send(200,{'run_id':run.id,'task_id':t['id'],'kind':t['kind'],'payload':t['payload'],'cancel_requested':t['cancel_requested']})
+                                if t['status']=='queued' and (kinds==[''] or t['kind'] in kinds):
+                                    t['status']='running';t['heartbeat']=time.monotonic();t['claimed_at']=t['heartbeat'];return self.send(200,{'run_id':run.id,'task_id':t['id'],'kind':t['kind'],'payload':t['payload'],'cancel_requested':t['cancel_requested'],'mode':run.cfg['mode']})
                 return self.send(200,{'task':None})
             parts=path.split('/')
             if len(parts)>=4 and parts[1:3]==['api','runs']:
                 run=app.runs[parts[3]]
-                if len(parts)==6 and parts[4]=='plan':return self.send(200,run.plans[parts[5]])
+                if len(parts)==6 and parts[4]=='plan':return self.send(200,run.plans.get(parts[5]) or getattr(run,'plan_previews',{})[parts[5]])
                 d=run.snapshot();d['plans']={k:{'plan_hash':p['plan_hash'],'expected_count':p['expected_count'],'elapsed_seconds':p['elapsed_seconds']} for k,p in run.plans.items()};return self.send(200,d)
             return self.send(404,{'error':'Not found'})
         except (KeyError,ValueError) as e:return self.send(400,{'error':str(e)})
@@ -83,6 +93,7 @@ class Handler(BaseHTTPRequestHandler):
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<=34*1024*1024:raise ValueError('Invalid request size')
             body=json.loads(self.rfile.read(n));path=urlsplit(self.path).path;app=self.server.app;parts=path.split('/')
+            if path=='/api/config/resolve':return self.send(200,{'resolved':load(data=yaml.safe_load(body['config_yaml']))})
             if path=='/api/runs':return self.send(201,{'id':app.create(body).id})
             if len(parts)==5 and parts[1:3]==['api','runs']:
                 run=app.runs[parts[3]]
@@ -93,9 +104,16 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts)==6 and parts[1:4]==['api','agent','tasks']:
                 run,t=app.task(parts[4])
                 with run.condition:
-                    if t['status'] not in ['queued','running']:raise ValueError('Task is already closed')
+                    if t['status'] not in ['queued','running']:
+                        if parts[5]=='heartbeat':return self.send(200,{'ok':True,'cancel_requested':True,'status':t['status']})
+                        if parts[5]=='event' and body.get('type')=='stop_ack':
+                            run.emit('stop_ack',{'task_id':t['id'],'evidence':body});run.save();return self.send(200,{'ok':True,'cancel_requested':True})
+                        raise ValueError('Task is already closed')
                     t['heartbeat']=time.monotonic()
-                    if parts[5]=='event':t['events'].append(body)
+                    if parts[5]=='event':
+                        t['events'].append(body)
+                        run.activities[t['kind']]=dict(body,task_id=t['id'],updated_at=time.time())
+                        run.emit('worker_event',{'task_id':t['id'],'kind':t['kind'],'event':body})
                     elif parts[5]=='complete':
                         t.update(status='completed',result=body);run.emit('agent_task_completed',{'task_id':t['id'],'kind':t['kind']})
                     elif parts[5]=='fail':t.update(status='failed',error=body['error'])

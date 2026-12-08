@@ -2,6 +2,7 @@
 import math
 import numpy as np
 from .config import allocate
+from .coverage import slots
 
 def look_at(position, target):
     z = np.asarray(target)-position; z /= np.linalg.norm(z)
@@ -29,20 +30,49 @@ def visible(T, target, usable):
         if np.any(region & mask): return False
     return True
 
+def scoped_regions(regions, bg):
+    """Apply explicit background categories/bounds before allocating any views."""
+    import copy
+    included=bg.get('include');extent=bg.get('extent','auto_from_global_views');out=[]
+    aliases={'work_table':'work_surface','other_table':'surrounding_table'}
+    for original in regions:
+        region=copy.deepcopy(original);kind=region.get('kind',aliases.get(region['id'],region['id']))
+        if included and kind not in included and region['id'] not in included:continue
+        region['kind']=kind
+        if isinstance(extent,dict) and region.get('known_geometry',True):
+            c=np.array(region['center_m']);half=np.array(region['size_m'])/2
+            lo=np.maximum(c-half,extent['min_m']);hi=np.minimum(c+half,extent['max_m'])
+            if np.any(hi<=lo):continue
+            region['center_m']=((lo+hi)/2).tolist();region['size_m']=(hi-lo).tolist()
+        out.append(region)
+    return out
+
 def generate(cfg, scene, usable, adapter, phase):
     p=cfg['planning']; rows=[]
     if phase=='objects':
-        targets=scene['objects']; counts=allocate(p['objects']['count'],[1]*len(targets))
-        for target, count in zip(targets,counts):
-            layers=allocate(count,p['objects']['layer_weights'])
-            for layer,(gap,n) in enumerate(zip(p['objects']['layers_m'],layers)):
-                for k in range(n):
-                    az=math.radians(-150+p['objects']['azimuth_span_deg']*(k+.5)/max(n,1))
-                    rows.append({'target':target,'group':'objects','view_type':f'layer_{layer}', 'layer_m':gap,'azimuth_rad':az,'ordinal':k,'ordinal_count':n})
+        targets=scene['objects']
+        if not targets:raise ValueError('No objects identified')
+        if p['objects'].get('expected_objects') not in (None,len(targets)):raise ValueError('Object count differs from user request')
+        counts=allocate(p['objects']['count'],[1]*len(targets))
+        for target,count in zip(targets,counts):
+            policy=p['objects']
+            if policy.get('coverage_policy')=='balanced':
+                for kind,k in slots(count,policy):
+                    item=policy['view_types'][kind];layer=item['layer_index'];gap=policy['layers_m'][layer]
+                    az=math.radians(-policy['azimuth_span_deg']/2+policy['azimuth_span_deg']*(k+.5)/count)
+                    rows.append({'target':target,'group':'objects','view_type':kind,'layer_m':gap,
+                                 'tilt_deg':sum(item['tilt_deg'])/2,'azimuth_rad':az,'ordinal':k,'ordinal_count':count})
+            else:
+                layers=allocate(count,policy['layer_weights'])
+                for layer,(gap,n) in enumerate(zip(policy['layers_m'],layers)):
+                    for k in range(n):
+                        az=math.radians(-150+policy['azimuth_span_deg']*(k+.5)/max(n,1))
+                        rows.append({'target':target,'group':'objects','view_type':f'layer_{layer}','layer_m':gap,'azimuth_rad':az,'ordinal':k,'ordinal_count':n})
+
     else:
         bg=p['background']; quotas=allocate(bg['count'],[bg['operation_ratio'],bg['context_ratio']])
         for group,n in zip(['operation','context'],quotas):
-            regions=scene[group+'_regions']
+            regions=scoped_regions(scene[group+'_regions'],bg)
             if not regions: raise ValueError(f'{group} background regions are missing; agent must infer them from global views')
             region_counts=allocate(n,[1]*len(regions))
             if min(region_counts)<bg['min_known_region_views']:raise ValueError('Background budget cannot cover every declared region')
@@ -60,16 +90,27 @@ def generate(cfg, scene, usable, adapter, phase):
         candidates=[]
         for flex in [0., p['lateral_flexibility_m'], -p['lateral_flexibility_m']]:
             if phase=='objects':
-                top=c[2]+size[2]/2; gap=row['layer_m']; radius=max(.16,float(max(size[:2]))*2)+flex
-                pos=c+np.array([radius*math.cos(az),radius*math.sin(az),.20])
-                # Solve the CAD gripper clearance, NOT camera height, with a bounded iteration.
-                for _ in range(12):
-                    T=look_at(pos,c); minz=adapter.gripper_min_z_at_camera(T)
-                    dz=top+gap-minz;pos[2]+=dz
-                    if abs(dz)<.0002:break
+                top=c[2]+size[2]/2;gap=row['layer_m']
+                if 'tilt_deg' in row:
+                    # Solve a rigid gripper clearance along a fixed viewing ray in one step.
+                    tilt=math.radians(row['tilt_deg'])
+                    direction=np.array([math.sin(tilt)*math.cos(az),math.sin(tilt)*math.sin(az),math.cos(tilt)])
+                    test=look_at(c+direction,c)
+                    offset=adapter.gripper_min_z_at_camera(test)-test[2,3]
+                    distance=(top+gap-c[2]-offset)/direction[2]
+                    if distance<=0:continue
+                    pos=c+direction*distance
+                    pos[:2]+=flex*np.array([math.cos(az),math.sin(az)])
+                    for _ in range(3):
+                        T=look_at(pos,c);pos[2]+=top+gap-adapter.gripper_min_z_at_camera(T)
+                else:
+                    radius=max(.16,float(max(size[:2]))*2)+flex
+                    pos=c+np.array([radius*math.cos(az),radius*math.sin(az),.20])
+                    for _ in range(12):
+                        T=look_at(pos,c);dz=top+gap-adapter.gripper_min_z_at_camera(T);pos[2]+=dz
+                        if abs(dz)<.001:break
                 T=look_at(pos,c)
-                gap_error=abs(adapter.gripper_min_z_at_camera(T)-top-gap)
-                if gap_error>p['height_tolerance_m']:continue
+                if abs(adapter.gripper_min_z_at_camera(T)-top-gap)>p['height_tolerance_m']:continue
             else:
                 kind=row['view_type']; bg=p['background']; height=bg['height_m'][kind]; tilt=math.radians(bg['tilt_from_vertical_deg'][kind]);radius=height*math.tan(tilt)+flex
                 normal=row['region'].get('normal')
