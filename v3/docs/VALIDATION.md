@@ -1,9 +1,7 @@
-# v3 验证记录
+# v3 standard workflow validation
 
-本次验证不连接机器人、不控制相机，不改动已有实机数据。
+Offline suite: 26 tests, 25 passed, 1 optional URDF dependency test skipped in the available environment. Coverage includes backward-compatible configs, six-object angle/azimuth quotas, background selection/bounds, trajectory tampering, queue deadline cancellation, stale/lost heartbeat, worker device serialization with concurrent scene work, bridge-loss cancellation, HTTP events and late stop acknowledgments.
 
-- 14项单元/集成测试：配置配额与边界、5/15/25cm真实高度参照、背景60/40和三类视角、180/300秒预算失败、保存计划篡改、最终精查发现细小中间障碍后的局部修复与缓存复用、恢复证据与停滞、计划哈希确认、完整两阶段流程和任务重叠、URDF独立组件/FK及adapter加载、过曝拒绝与相机锁定读回、HTTP认证、agent问题/回答/取消握手、实机模式必需输入、重启后只读恢复且不重建硬件任务。
-- Chrome headless浏览器：真实加载HTML/CSS/JS并通过GUI连接、创建任务、检查物体计划、批准、回答清场、检查背景计划、批准；演示90/90物体、300/300背景完成。JavaScript异常0。示例图见[GUI](gui.png)。
-- 离线DEMO不是实机性能基准。3–5分钟是规划器硬预算；真实设备的成功率和耗时取决于有效视区、模型、IK及现场。超预算明确失败，不把候选当可执行轨迹。
-- 通用URDF仅使用自建合成几何测试，不发布厂商网格。v2 Franka复用接口是纯数值模型桥，仍需当前控制器FK、工具/安装和现场证据。
-- v3没有在本次发布期间做新的实机采集。已有v2数据与其硬件审计保持独立；GUI/agent协议接入当前控制后端后，需以新实机审计判定生产执行通过。
+Browser: Chrome headless, complete DEMO workflow, 300/300 foreground + 300/300 background, no JavaScript exceptions. Both plans were available at foreground clearance. Completed trajectory points were rendered from 300 committed view IDs. The page exposed worker health and elapsed/target time. JavaScript syntax and seven skill manifests/relative links were validated.
+
+No robot, camera, controller SDK or hardware worker was started. DEMO frames are synthetic. This validation does not establish real device support or the 30-minute physical throughput target. Streaming execution of verified partial batches is not implemented; early displayed points remain non-executable drafts. Real dual-arm execution requires the corresponding device/numerical adapter.

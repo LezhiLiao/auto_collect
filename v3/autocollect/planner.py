@@ -4,7 +4,8 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 from .config import digest
-from .observations import generate, visible
+from .observations import generate, visible, scoped_regions
+from .coverage import audit as audit_coverage, pose_angles
 
 def adapter_for(cfg):
     if cfg['mode']=='demo':return DemoAdapter()
@@ -43,7 +44,7 @@ class DemoAdapter:
 def cheap(adapter,q,p):
     return np.isfinite(q).all() and np.all(q>=adapter.lower) and np.all(q<=adapter.upper) and adapter.sigma(q)>=p['min_scaled_sigma']
 
-def make_plan(cfg,scene,usable,phase,deadline=None):
+def make_plan(cfg,scene,usable,phase,deadline=None,on_progress=None):
     started=time.monotonic();p=cfg['planning'];deadline=deadline or started+p['max_seconds'];adapter=adapter_for(cfg)
     def budget():
         if time.monotonic()>deadline:raise TimeoutError('Planning exceeded budget; incomplete plans cannot execute')
@@ -64,15 +65,21 @@ def make_plan(cfg,scene,usable,phase,deadline=None):
                 if phase=='objects':
                     top=row['target']['center_m'][2]+row['target']['size_m'][2]/2
                     if abs(adapter.gripper_min_z_at_camera(C)-top-row['layer_m'])>p['height_tolerance_m']:continue
+                    if p['objects'].get('coverage_policy')=='balanced':
+                        tilt,_,_=pose_angles(C,row['target'],p['objects']['azimuth_bins']);lo,hi=p['objects']['view_types'][row['view_type']]['tilt_deg']
+                        if not lo<=tilt<=hi:continue
                 solution=(q,C);break
             if solution:break
         if solution is None:rejected.append({'index':i,'target':row['target']['id'],'group':row['group'],'reason':'No candidate meets IK/singularity/height/usable-view tolerances'});continue
         q,C=solution;v={k:val for k,val in row.items() if k!='camera_candidates'};v.update(index=len(views),q=q.tolist(),T_base_camera=C.tolist());v['actual_camera_z_m']=float(C[2,3])
         if phase=='objects':v['actual_gripper_gap_m']=adapter.gripper_min_z_at_camera(C)-(row['target']['center_m'][2]+row['target']['size_m'][2]/2)
         if hasattr(adapter,'preview'):v['robot_preview']=adapter.preview(q)
+        v['view_id']=f'{phase}:{i:06d}'
         views.append(v);previous=q
+        if on_progress and (len(views)==1 or len(views)%20==0):on_progress({'phase':phase,'accepted':len(views),'expected':len(rows),'views':list(views),'scene':scene,'status':'draft_not_executable'})
     expected=p[phase]['count']
     if len(views)!=expected:raise ValueError(json.dumps({'error':'incomplete_observations','expected':expected,'actual':len(views),'rejected':rejected[:20]}))
+    coverage=audit_coverage(views,scene,p['objects']) if phase=='objects' else {}
     # Fixed semantic phase order, then bounded greedy ordering within a phase; no global solver.
     remaining=list(views);ordered=[];previous=np.array(adapter.initial_q)
     while remaining:
@@ -104,14 +111,19 @@ def make_plan(cfg,scene,usable,phase,deadline=None):
         if v is not None:v['command_index']=len(commands)-1
         previous=target
     scene_hash=digest(scene);model=adapter.identity();usable_hash=digest(usable)
-    result={'schema_version':3,'phase':phase,'expected_count':expected,'views':ordered,'commands':commands,'initial_q':np.array(adapter.initial_q).tolist(),'park_q':np.array(adapter.initial_q).tolist(),'binding':{'implementation':implementation_hash(),'config':digest(cfg),'scene':scene_hash,'usable_view':usable_hash,'robot':digest(model)},'model':model,'usable_view':usable,'scene':scene,'repairs':repairs,'elapsed_seconds':time.monotonic()-started,'mode':cfg['mode'],'provisional_scene':phase=='background','generator_check':'passed','hardware_ready':False}
+    result={'schema_version':3,'coverage':coverage,'phase':phase,'expected_count':expected,'views':ordered,'commands':commands,'initial_q':np.array(adapter.initial_q).tolist(),'park_q':np.array(adapter.initial_q).tolist(),'binding':{'implementation':implementation_hash(),'config':digest(cfg),'scene':scene_hash,'usable_view':usable_hash,'robot':digest(model)},'model':model,'usable_view':usable,'scene':scene,'repairs':repairs,'elapsed_seconds':time.monotonic()-started,'mode':cfg['mode'],'provisional_scene':phase=='background','generator_check':'passed','hardware_ready':False}
+    if phase=='background':
+        covered={v['region'].get('kind',v['region']['id']) for v in ordered}
+        requested=p['background'].get('include',[])
+        result['background_scope']={'requested':requested,'covered_categories':sorted(covered),
+                                    'not_observed':sorted(set(requested)-covered)}
     result['plan_hash']=digest(result);return result
 
 class PathVerificationError(ValueError):
     def __init__(self,errors):self.errors=errors;super().__init__(f'Independent path verification failed: {errors[:5]}')
 
 def implementation_hash():
-    return digest({name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest() for name in ['planner.py','observations.py','config.py']})
+    return digest({name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest() for name in ['planner.py','observations.py','config.py','coverage.py']})
 
 def verify_plan(plan,cfg,adapter=None,deadline=None,_cache=None):
     """Independent saved-plan pass: do not trust generator marks or cached segment verdicts."""
@@ -146,10 +158,15 @@ def verify_plan(plan,cfg,adapter=None,deadline=None,_cache=None):
         previous=target
     if errors:raise PathVerificationError(errors)
     if seen!=list(range(plan['expected_count'])) or len(plan['views'])!=plan['expected_count'] or np.max(abs(previous-plan['park_q']))>1e-8:raise ValueError('Capture count or parking mismatch')
+    if plan['phase']=='objects':audit_coverage(plan['views'],plan['scene'],p['objects'])
     if plan['phase']=='background':
         expected=__import__('autocollect.config',fromlist=['allocate']).allocate(plan['expected_count'],[p['background']['operation_ratio'],p['background']['context_ratio']])
         actual=[sum(v['group']==k for v in plan['views']) for k in ['operation','context']]
         if actual!=expected:raise ValueError('Background quotas changed')
+        allowed={r['id']:r for group in ['operation','context'] for r in scoped_regions(plan['scene'][group+'_regions'],p['background'])}
+        for view in plan['views']:
+            region=allowed.get(view['region']['id'])
+            if region is None or digest(region)!=digest(view['region']):raise ValueError('Background region outside requested scope')
     return {'status':'passed','plan_hash':plan['plan_hash'],'samples':samples,'elapsed_seconds':time.monotonic()-started,'independent':True,'mode':cfg['mode'],'nominal_geometry_only':True}
 
 

@@ -17,7 +17,7 @@
   },
   {
     "path": "AGENTS.md",
-    "sha256": "4b8253699c310423498b5d54b733e79a9fceba967a0595a0cafc83da0ee47681"
+    "sha256": "67ef32ab557ff16fbec9607aff64b5bc6b8419c7f84fcf4b8c6c2d7872e24517"
   },
   {
     "path": "DATA_CONTRACT.md",
@@ -817,11 +817,11 @@
   },
   {
     "path": "v3/AGENTS.md",
-    "sha256": "25d8cda9ac2fe05b22b3e525a43d59674a426abbe3d6ff01e37da4bbe039d0fa"
+    "sha256": "5de2887532413dc33dfc7473776f01ff036f9baa3af0b80ec7c97ddd57f7be73"
   },
   {
     "path": "v3/README.md",
-    "sha256": "a48b49f658d3a356acaf42fe838c387453eef60078dd8b3de9d03feec87a5941"
+    "sha256": "5bd47a99188807da9bd69ca53a87c6cd57e2691556edeba1455313f54e99dfe4"
   },
   {
     "path": "v3/autocollect/__init__.py",
@@ -829,7 +829,7 @@
   },
   {
     "path": "v3/autocollect/__main__.py",
-    "sha256": "58132cedfff4d7619635ca2b460db4b4a2c5a52e319d598d67c3d25e534a637a"
+    "sha256": "24c3665ab7e40174298c4d3d5661d0a87b8ad384cc25eb4ac59d388c0c424ae0"
   },
   {
     "path": "v3/autocollect/camera.py",
@@ -837,15 +837,19 @@
   },
   {
     "path": "v3/autocollect/config.py",
-    "sha256": "d925f139678364a7c067010ce479a04dc380ce88d2899da38dcf11363248e055"
+    "sha256": "67fa2b62145ba2742962100f04f40d1e635b9b2b78fbd618cfb66b40308fdc8c"
+  },
+  {
+    "path": "v3/autocollect/coverage.py",
+    "sha256": "f37c6043514dbe912adc01c6e76ce768dbf65e88852e925893b9a688f81ba3b8"
   },
   {
     "path": "v3/autocollect/driver.py",
-    "sha256": "1d734ffc8dff94331ddb40401762c78c078db6fd44be3abc10df32b8c2c85236"
+    "sha256": "8deaccbfe66dd894f28d6d638c9102e13408a27cace5c8ed5247370afc7c4692"
   },
   {
     "path": "v3/autocollect/engine.py",
-    "sha256": "6af49dacc062cc5e41a7609de4fbbc1861ae3d6fe6dc1bc0492a5ed4f483004c"
+    "sha256": "d9066574367ec90969d82f04e7a9530e86886d014b0b9dc222b321ff7a137674"
   },
   {
     "path": "v3/autocollect/joint_limits.py",
@@ -853,15 +857,15 @@
   },
   {
     "path": "v3/autocollect/observations.py",
-    "sha256": "77c5b1a9e997bb9445f134d5a670a876f9b21e27c68cf99ce4c69fe130fd57d0"
+    "sha256": "a3d004b93105ffb14642ae2ab30f13b48cec97dfb08f027914659d0a7a8d8993"
   },
   {
     "path": "v3/autocollect/planner.py",
-    "sha256": "ddc334ff8d6bc74cacbf9f20030d9eb85b7be0c87dfff6d35ddecb2875c208c7"
+    "sha256": "50e5374ad4a77ddba3aed846f0eceaeb36467e655b1a5393b6e5739d40a1c620"
   },
   {
     "path": "v3/autocollect/server.py",
-    "sha256": "5bbb2f9eb80ac0ddd020b388050d9f7e3a62172ebc85ef16631f6d2ad6891471"
+    "sha256": "24b72a46d956bd332298f1bbbc40f6e9692f8a47b79b0b4177b18b3708a7c080"
   },
   {
     "path": "v3/autocollect/urdf_adapter.py",
@@ -876,8 +880,16 @@
     "sha256": "930bb74748b080a964991d786100fca855050275a6c93d6625608fe607b7a659"
   },
   {
+    "path": "v3/autocollect/worker.py",
+    "sha256": "c999ad6cd6f51640bd9bbbeede3d33beb515c92d1d2b4603920c4787cda710f8"
+  },
+  {
     "path": "v3/config.example.yaml",
-    "sha256": "6cb65639d48ad268884a038929960f0e2bf1e8948ceb709622067f7298b46442"
+    "sha256": "9cc1468ece86421eec36577b8801ef6587c2e74f397b131ee8615fbeefcacf34"
+  },
+  {
+    "path": "v3/config.runtime.example.yaml",
+    "sha256": "4e301f15138bc8538aab1cef6eb0e064cde9ae9555b4cfcc26db33095872dfae"
   },
   {
     "path": "v3/docs/ADAPTER.md",
@@ -889,7 +901,7 @@
   },
   {
     "path": "v3/docs/VALIDATION.md",
-    "sha256": "b238669be86b1d1ecbd7f8c8f016f2eefaafec7e01fa9d431cbcc6cbeaf33a70"
+    "sha256": "93e60f14face6a6535dde5d2d767f3e67ea9a11195362cca67e4058a8bc1c401"
   },
   {
     "path": "v3/docs/gui.png",
@@ -913,15 +925,43 @@
   },
   {
     "path": "v3/skills/collect-real2sim/SKILL.md",
-    "sha256": "1fe2192963b1b5ce84c4edbb16d7b5a3e36110f0deab41e39755cf5d5008302a"
+    "sha256": "0b896ef171efb96595a455c1983b5b94ed1bca0f328cb884227d24843015f8f0"
   },
   {
     "path": "v3/skills/collect-real2sim/agents/openai.yaml",
     "sha256": "7a43426b5989d452aa96f051b5ca621e6186b067245eb2027c7ed4906f7cf91b"
   },
   {
+    "path": "v3/skills/collect-real2sim/phases/calibrate-handeye/SKILL.md",
+    "sha256": "5dd243dee1b96d4c64f5a17d811daa7de6240c9714b563c8d40c9722638f0f0e"
+  },
+  {
+    "path": "v3/skills/collect-real2sim/phases/capture-background/SKILL.md",
+    "sha256": "ef838ed671a218b5b448ce76942525e86138ae996c37f3add2d5aaded620345d"
+  },
+  {
+    "path": "v3/skills/collect-real2sim/phases/capture-foreground/SKILL.md",
+    "sha256": "091ac9f0f20c3a182d34e673ab70296b9bde8b03e7610339bf2948a3b7c1ede6"
+  },
+  {
+    "path": "v3/skills/collect-real2sim/phases/plan-coverage/SKILL.md",
+    "sha256": "33a3bc6fcafdb14d9dc3593c3418a0974d216e3dc606c82d29d1cfe694e637e4"
+  },
+  {
+    "path": "v3/skills/collect-real2sim/phases/register-scene/SKILL.md",
+    "sha256": "f2f77dc8f5ebf71c44080c19aa6699e3eb892ee683515165043b6d78bcad525e"
+  },
+  {
+    "path": "v3/skills/collect-real2sim/phases/supervise-capture/SKILL.md",
+    "sha256": "059a6ed6fc6313b862323a0a545f40337ec36d4811273450caa9c6be56758ae5"
+  },
+  {
     "path": "v3/skills/collect-real2sim/references/protocol.md",
-    "sha256": "44cb77372cc84168eb29bf09c3b57529723c812b5c8f3c427b23c04c268883ab"
+    "sha256": "91e782c7d61e6886409f6c75e3e94eda9575a5e3518669371c4c01c1a1ba5d6d"
+  },
+  {
+    "path": "v3/skills/collect-real2sim/references/standard-flow.md",
+    "sha256": "58198035f1006240822a7b6764f82f91a0944b14bee4f15fdcd482266936cdd7"
   },
   {
     "path": "v3/tests/test_v3.py",
@@ -933,19 +973,23 @@
   },
   {
     "path": "v3/tests/test_v3_http.py",
-    "sha256": "eac728bea090b3f672f3bfa602ab38f00ad05185f042a61bbda7b0c5dfd99b3e"
+    "sha256": "04a08204a1da2ed762dec4b250811a79e58c3bf0d9225a8271f87d1b8cc2a9e6"
   },
   {
     "path": "v3/tests/test_v3_joint_limits.py",
     "sha256": "44de64fa8525d8266daed2340abb6d27f7d737e4111526df9e90ce556fc0b0a4"
   },
   {
+    "path": "v3/tests/test_v3_standard.py",
+    "sha256": "d8cbacccbc504b5fbcf681c403aba215aaaabec903df8479640e5ceba6af0681"
+  },
+  {
     "path": "v3/web/app.js",
-    "sha256": "3663dafb43fe9975bfb6c772bbc9e2e8c85754eec82315741598efb770d5c103"
+    "sha256": "eb68b5adfd2c49984196cbf227aa93a86f9a1cffeee4c5cfa57844007fc0f67f"
   },
   {
     "path": "v3/web/index.html",
-    "sha256": "1e272be63f625743fc1f1a52d56e238f6c1fa4b89a09e60a2843f998835379d6"
+    "sha256": "1536abaec59ebb92da6c470c738af5ca31728b3f3727738e4a7c5f3226874586"
   },
   {
     "path": "v3/web/style.css",

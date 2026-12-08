@@ -8,25 +8,46 @@ from .verifier import ProgressGuard,classify,resume_allowed,audit_dataset
 class Run:
     def __init__(self,cfg,scene,directory):
         self.cfg=cfg;self.scene=scene;self.directory=Path(directory);self.directory.mkdir(parents=True,exist_ok=False);self.id=self.directory.name
+        self.started_at=time.time();self.finished_at=None;self.stage_started_at=self.started_at;self.last_progress_at=self.started_at
+        self.plan_previews={};self.completed_view_ids={};self.activities={};self.startup_deadline=None
         self.condition=threading.Condition(threading.RLock());self.state='created';self.phase=None;self.events=[];self.tasks=[];self.questions=[];self.plans={};self.reports={};self.progress={};self.stop_requested=False
         (self.directory/'config.json').write_text(json.dumps(cfg,indent=2));self.emit('created',{'mode':cfg['mode']})
     def emit(self,kind,data):
         with self.condition:
+            self.last_progress_at=time.time()
             event={'seq':len(self.events),'time':time.time(),'kind':kind,'data':data};self.events.append(event)
             with (self.directory/'events.jsonl').open('a') as f:f.write(json.dumps(event,ensure_ascii=False)+'\n')
             self.condition.notify_all()
     def set_state(self,state,phase=None):
-        self.state=state;self.phase=phase;self.emit('state',{'state':state,'phase':phase});self.save()
+        self.state=state;self.phase=phase;self.stage_started_at=time.time()
+        if state in ('completed','failed','interrupted'):self.finished_at=self.stage_started_at
+        self.emit('state',{'state':state,'phase':phase});self.save()
     def save(self):
         with self.condition:
             d=self.snapshot();p=self.directory/'state.json';tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(d,ensure_ascii=False,indent=2));tmp.replace(p)
     def snapshot(self):
         with self.condition:
-            tasks=[{k:v for k,v in t.items() if k not in ['events','heartbeat','payload']} for t in self.tasks]
-            return {'id':self.id,'state':self.state,'phase':self.phase,'mode':self.cfg['mode'],'progress':dict(self.progress),'plans':copy.deepcopy(self.plans),'reports':copy.deepcopy(self.reports),'questions':copy.deepcopy(self.questions),'tasks':copy.deepcopy(tasks),'events':copy.deepcopy(self.events[-100:])}
+            now=time.monotonic();tasks=[]
+            for t in self.tasks:
+                public={k:v for k,v in t.items() if k not in ['events','heartbeat','payload']}
+                public['heartbeat_age_seconds']=max(0,now-t['heartbeat'])
+                public['health']=('waiting_worker' if t['status']=='queued' else
+                    'lost' if t['status']=='running' and public['heartbeat_age_seconds']>self.cfg['verifier']['heartbeat_seconds'] else
+                    'stale' if t['status']=='running' and public['heartbeat_age_seconds']>self.cfg['verifier'].get('gui_stale_seconds',3) else t['status'])
+                tasks.append(public)
+            now_wall=self.finished_at or time.time();elapsed=now_wall-self.started_at;target=self.cfg['workflow'].get('target_seconds',1800)
+            return {'id':self.id,'state':self.state,'phase':self.phase,'mode':self.cfg['mode'],
+                    'progress':dict(self.progress),'capture_targets':{p:self.cfg['planning'][p]['count'] for p in ['objects','background']},
+                    'completed_view_ids':copy.deepcopy(self.completed_view_ids),
+                    'plans':copy.deepcopy(self.plans),'previews':{k:{'revision':v['revision'],'accepted':len(v['views']),'status':v['status']} for k,v in self.plan_previews.items()},
+                    'reports':copy.deepcopy(self.reports),'questions':copy.deepcopy(self.questions),'tasks':tasks,
+                    'activities':copy.deepcopy(self.activities),'events':copy.deepcopy(self.events[-100:]),
+                    'served_at':time.time(),'performance':{'elapsed_seconds':elapsed,'target_seconds':target,'budget_exceeded':elapsed>target,
+                    'stage_elapsed_seconds':now_wall-self.stage_started_at,'last_progress_age_seconds':time.time()-self.last_progress_at}}
+
     def add_task(self,kind,payload):
         with self.condition:
-            t={'id':uuid.uuid4().hex,'kind':kind,'payload':payload,'status':'queued','heartbeat':time.monotonic(),'events':[],'cancel_requested':False};self.tasks.append(t);self.emit('agent_task',{'task_id':t['id'],'kind':kind});return t
+            t={'id':uuid.uuid4().hex,'kind':kind,'payload':payload,'status':'queued','heartbeat':time.monotonic(),'events':[],'cancel_requested':False,'created_at':time.time()};self.tasks.append(t);self.emit('agent_task',{'task_id':t['id'],'kind':kind});return t
     def question(self,title,kind='operator',plan_hash=None):
         with self.condition:
             q={'id':uuid.uuid4().hex,'title':title,'kind':kind,'plan_hash':plan_hash,'answer':None};self.questions.append(q);self.emit('question',q)
@@ -50,7 +71,11 @@ class Run:
         self.thread=threading.Thread(target=self.pipeline,daemon=True);self.thread.start();return self.thread
     def build(self,phase,scene,usable):
         start=time.monotonic();deadline=start+self.cfg['planning']['max_seconds'];self.emit('planning_started',{'phase':phase,'deadline_seconds':self.cfg['planning']['max_seconds']})
-        snapshot=copy.deepcopy(self.cfg);plan=make_plan(snapshot,scene,usable,phase,deadline);cache={}
+        def preview(data):
+            with self.condition:
+                self.plan_previews[phase]=dict(data,revision=data['accepted'])
+                self.emit('planning_progress',{k:v for k,v in data.items() if k not in ['views','scene']})
+        snapshot=copy.deepcopy(self.cfg);plan=make_plan(snapshot,scene,usable,phase,deadline,on_progress=preview);cache={}
         try:report=verify_plan(plan,snapshot,deadline=deadline,_cache=cache)
         except PathVerificationError as e:
             plan=repair_final_connections(plan,snapshot,e.errors,deadline);report=verify_plan(plan,snapshot,deadline=deadline,_cache=cache)
@@ -67,7 +92,12 @@ class Run:
         def progress(e):
             guard.update(e)
             if e.get('committed',0)>plan['expected_count']:raise ValueError('Capture count exceeded plan')
-            self.progress[phase]=guard.committed;self.emit('capture_progress',dict(e,phase=phase))
+            self.progress[phase]=guard.committed
+            if e.get('view_id'):
+                ids=self.completed_view_ids.setdefault(phase,[])
+                if e['view_id'] not in {v.get('view_id') for v in plan['views']}:raise ValueError('Unknown committed view_id')
+                if e['view_id'] not in ids:ids.append(e['view_id'])
+            self.emit('capture_progress',dict(e,phase=phase))
         while True:
             result=driver.call('capture',{'plan':plan,'directory':str(self.directory/phase),'resume_from':resume,'preparation':ready,'camera':self.cfg['camera'],'capture':self.cfg.get('capture',{})},progress)
             if result.get('status')=='completed':break
@@ -86,12 +116,13 @@ class Run:
             if final.get('robot_mode')!='RobotMode.Idle' or final.get('current_errors')!='[]' or max(abs(np.array(final.get('q',[]))-plan['park_q']))>.003 or max(abs(np.array(final.get('dq',[1]))))>.005:raise ValueError('Fresh parked state evidence missing')
         report=audit_dataset(self.directory/phase,plan['expected_count'],self.cfg['mode'],plan['plan_hash'],plan);self.reports[phase+'_dataset']=report;self.emit('capture_audited',{'phase':phase,'count':report['count']});return result
     def pipeline(self):
-        driver=DemoDriver(self) if self.cfg['mode']=='demo' else AgentDriver(self);pool=concurrent.futures.ThreadPoolExecutor(max_workers=2);object_future=None
+        driver=DemoDriver(self) if self.cfg['mode']=='demo' else AgentDriver(self);pool=concurrent.futures.ThreadPoolExecutor(max_workers=3);object_future=None;scene_future=None
         try:
             if self.cfg['mode']=='real' and self.scene.get('inference_pending'):
-                self.set_state('scene_inference');inferred=driver.call('infer_scene',{'global_views':self.cfg['inputs']['global_views'],'config':self.cfg});self.scene=inferred['scene']
-                for key in ['objects','operation_regions','context_regions','table','keepouts']:
-                    if key not in self.scene:raise ValueError('Agent scene inference missing '+key)
+                self.emit('scene_inference_started',{'overlap':'preflight_and_handeye'})
+                scene_future=pool.submit(driver.call,'infer_scene',{'global_views':self.cfg['inputs']['global_views'],'config':copy.deepcopy(self.cfg),
+                                             'quality':'coarse_proxy','background_scope':self.cfg['planning']['background']})
+            self.startup_deadline=time.monotonic()+self.cfg['workflow'].get('startup_max_seconds',60)
             if self.cfg['mode']=='real' and self.cfg['robot']['control']['mode']=='managed_scripts':
                 self.set_state('control_setup');setup=driver.call('configure_control',{'config':self.cfg,'require_existing_transport':True,'no_robot_motion':True})
                 if setup.get('status')!='passed' or not setup.get('script_hashes'):raise ValueError('Managed control setup requires reviewed script artifacts and hashes')
@@ -108,10 +139,20 @@ class Run:
             def calibration_event(e):
                 nonlocal object_future
                 self.apply_robot_update(e.get('robot_update',{}));self.emit('handeye_progress',e)
-                if e.get('type')=='calibration_ready' and object_future is None and self.cfg['workflow']['overlap_object_planning_with_handeye']:
+                if e.get('type')=='calibration_ready' and e.get('scene',{}).get('objects') and (self.cfg['mode']=='demo' or e.get('scene',{}).get('registered')) and object_future is None and self.cfg['workflow']['overlap_object_planning_with_handeye']:
                     usable=e['usable_view'];scene=e['scene'];self.validate_usable(usable);self.cfg['camera']['usable_view']=copy.deepcopy(usable);object_future=pool.submit(self.build,'objects',scene,usable)
-            cal=driver.call('handeye',{'preflight':pre,'scene':self.scene},calibration_event)
+            cal=driver.call('handeye',{'preflight':pre,'scene':self.scene,'config':copy.deepcopy(self.cfg),'scene_inference_parallel':scene_future is not None},calibration_event)
             if cal.get('status')!='passed':raise ValueError('Hand-eye validation failed')
+            if scene_future is not None:
+                inferred=scene_future.result()['scene']
+                for key in ['objects','operation_regions','context_regions','table','keepouts']:
+                    if key not in inferred:raise ValueError('Agent scene inference missing '+key)
+                if not cal.get('scene',{}).get('registered') or not cal.get('scene',{}).get('objects'):
+                    if inferred.get('registered'):cal['scene']=inferred
+                    else:
+                        registered=driver.call('register_scene',{'scene':inferred,'calibration':cal,'config':self.cfg})
+                        cal['scene']=registered['scene']
+                self.emit('scene_registered',{'objects':len(cal['scene']['objects'])})
             self.apply_robot_update(cal.get('robot_update',{}));usable=cal['usable_view'];scene=cal['scene'];self.validate_usable(usable);self.cfg['camera']['usable_view']=copy.deepcopy(usable);(self.directory/'effective_config.json').write_text(json.dumps(self.cfg,indent=2))
             if self.cfg['mode']=='real' and not scene.get('registered'):raise ValueError('Current scene registration required')
             if object_future is None:object_future=pool.submit(self.build,'objects',scene,usable)
@@ -136,7 +177,7 @@ class Run:
         if set(update)-allowed:raise ValueError('Worker attempted to change camera quality policy')
         self.cfg['camera'].update(copy.deepcopy(update))
     def apply_robot_update(self,update):
-        allowed={'adapter','initial_q','T_flange_camera','model_evidence','urdf_dir','urdf_file','base_link','flange_link','active_joints','gripper_links','fixed_joint_positions','tool_components','mesh_packages','srdf_file','assembly_clearances','geometry_root'}
+        allowed={'adapter','initial_q','T_flange_camera','model_evidence','urdf_dir','urdf_file','base_link','flange_link','active_joints','gripper_links','fixed_joint_positions','tool_components','mesh_packages','srdf_file','assembly_clearances','geometry_root','controller_joint_limits'}
         if set(update)-allowed:raise ValueError('Worker attempted to change non-model controls')
         self.cfg['robot'].update(copy.deepcopy(update))
         (self.directory/'effective_config.json').write_text(json.dumps(self.cfg,indent=2))

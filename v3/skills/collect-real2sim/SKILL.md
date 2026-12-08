@@ -1,28 +1,21 @@
 ---
 name: collect-real2sim
-description: Configure, plan, preview and supervise staged robot RGB-D object/background capture through the AutoCollect v3 GUI and agent bridge, including URDF-based tool geometry, camera preflight, fast planning and interruption recovery. Use for capture pipeline work, not reconstruction training.
+description: Run the standard AutoCollect v3 robot RGB-D foreground/background workflow, including fast reuse of device information, hand-eye, coarse scene/coverage planning, persistent execution and live GUI supervision. Use for capture pipeline work, not reconstruction training.
 ---
 
 # AutoCollect v3
 
-定位v3仓库并读取config.example.yaml；安装版可从references/repository.json找到代码位置。使用[agent协议](references/protocol.md)接入运行中的GUI，用户在GUI提交两张带方向全局照片和配置，并在那里回复问题、检查轨迹。不要要求用户自己画ROI或手写观测点。
+定位仓库，读取 config.example.yaml；安装版用 references/repository.json 的 v3_root 定位代码。流程与预算见[标准流程](references/standard-flow.md)，设备接口和事件见[协议](references/protocol.md)。所有阶段skill都随本skill存于GitHub并一起安装，不维护现场私有副本。
 
-数值规划、事件状态和预览由代码实现；本skill的agent负责当前设备接入、图像理解、场景配准和设备任务。DEMO是合成数据，不能作为实机采集或模型正确的证明。测试、改代码和发布不授权硬件运动。
+用户已给现有驱动、URDF、坐标和安装信息时直接复用，自动生成展开配置；不要先发起长期“设备接入”研究。预检目标30秒、上限60秒。读一次当前关节/TCP/控制模式，曝光抓少量图正常就继续，只有具体不一致才局部排查。已有授权不重复询问；修改代码、发布和DEMO不授权硬件动作。
 
-保留以下本轮实证要求，但从当前config读取数值：
+按显式阶段执行：
+1. [小范围手眼/复用](phases/calibrate-handeye/SKILL.md)与[粗场景注册](phases/register-scene/SKILL.md)并行。
+2. [粗规划与视角覆盖](phases/plan-coverage/SKILL.md)；常规/低位/极端都包含在首次预算里。
+3. [前景采集](phases/capture-foreground/SKILL.md)，同时预规划背景。
+4. 已停靠后询问一次清场；确认后[背景采集](phases/capture-background/SKILL.md)，再停靠审计。
+5. [监督与恢复](phases/supervise-capture/SKILL.md)全程由持久进程运行，不靠聊天回合轮询。
 
-- 默认夹爪碰撞体最低点到物体顶部Z间距三层5/15/25cm。用可视像素、物体位置和CAD计算光心，不把光心高度、TCP或相机斜距冒充层高。
-- 背景默认60%操作区、40%外围桌面/幕布等；两类均安排高位全局、低位特写、极端视角和重叠。深度未知背景仅记方向观察，不能宣称几何覆盖。
-- 相机在最初检查用户需求、真实曝光候选与过曝，锁定曝光/增益/白平衡并保存读回。手眼阶段明确夹爪外可用矩形/遮挡多边形、内参、设备流和安装/标定绑定；已验证手眼可复用，不重做无必要标定。
-- 用户可指定控制机，或要求agent配置控制脚本。后者先产生可审查脚本、环境和哈希。复用每台设备现有单条持久连接，不自动重连、循环重试或逐帧SSH。断线先报告取得方向；数据/大产物留服务器，本地RAM缓冲有界。
-- 可选URDF参考优先于全局照片估计的粗大包络。核对实际型号、关节链、单位、控制器FK和夹爪开度；另行核实当前控制器各关节限位及其来源，写入controller_joint_limits并与URDF取交集。FK一致不能证明限位一致，Panda参考不能直接继承为Research2/FR3控制限位；掌、两指、相机、支架分别建模。缺少附件模型时明确补齐，不把错误大包络继续当成约束。
-- 提速优先廉价IK/关节/奇异性/视区筛选、容许位置/朝向微调、少量候选、多关节同步串联。最后独立精查完整进入/连接/退出；只修坏连接，保留其他精查。预算3–5分钟，未完成不执行。不能为了速度跳过碰撞或降低硬件保护。
-- 速度目标最高0.7rad/s，独立核实加速度/jerk、实时周期和线缆转角。用有界异步写盘/上传、缩短经过实测验证的停稳取帧等待；不在有明显拖影时盲目边走边拍。
+使用 python -m autocollect worker 启动当前已接入设备plugin；持续心跳/进度和阶段任务由代码执行，模型不逐帧调度。plugin不具备必要接口时明确指出缺项，不把DEMO当成实机证明。用户目标是半小时，报告墙钟和实际阶段耗时；不保证未知设备性能，不通过减少张数达标。
 
-执行阶段顺序为设备/相机检查→手眼完成→物体采集→停靠清场→背景采集→停靠审计。首份有效手眼与可视区就绪即可发calibration_ready，让物体数值规划与手眼剩余采集重叠；物体开始采时预规划背景，清场后检查固定场景和实际进入段。依赖变化时只重算受影响部分。
-
-GUI中的计划确认绑定哈希；遵守用户已经给出的当前授权，不因skill重复索要已明确的批准。数值通过不等于当前物理现场已核实。清场与背景当前版本授权分别留证据。
-
-Verifier必须消费中断并报告原因和真实提交边界。线缆拉拽/接触/力保护等要提出具体现场问题，收到用户排除确认后仍需前缀审计、新鲜Idle、完整恢复连接和依赖核验；最多一次有证据恢复，不盲重发、不自动清错。GUI停止请求要转成真实后端停止并确认；失联状态只能报未知，不能声称已停靠。
-
-完成后审计objects/background各自PNG数量、哈希、原生深度、实测位姿、最终Idle和控制资源关闭；更新运行状态、报告、交接。仅结束采集，不自动启动3DGS或其他训练。
+复用每台设备/服务器唯一现有SSH，不自动重连。采集数据/大产物留服务器，本地仅RAM缓冲。真实限位/碰撞/控制器保护保留；角度/位姿不做毫米级全局精修。停止、物理故障和未知运动结果不得盲目恢复。只完成采集，不自动训练。

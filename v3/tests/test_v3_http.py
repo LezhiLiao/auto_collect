@@ -18,7 +18,7 @@ class HttpAndWorker(unittest.TestCase):
         with urllib.request.urlopen(req,timeout=5) as r:return json.loads(r.read())
     def test_auth_and_config(self):
         with self.assertRaises(urllib.error.HTTPError):self.request('/api/config',auth=False)
-        self.assertIn('layers_m: [0.05, 0.15, 0.25]',self.request('/api/config')['yaml'])
+        result=self.request('/api/config');self.assertIn('user:',result['yaml']);self.assertEqual(result['resolved']['planning']['objects']['layers_m'],[.05,.15,.25])
     def test_agent_question_answer_and_stop_handshake(self):
         cfg=load(ROOT/'config.example.yaml');cfg['mode']='real';r=Run(cfg,{},Path(self.tmp.name)/'manual');self.server.app.runs[r.id]=r;result=[]
         def work():
@@ -38,6 +38,19 @@ class HttpAndWorker(unittest.TestCase):
         cfg=load(ROOT/'config.example.yaml');r=Run(cfg,{},Path(self.tmp.name)/'persisted');r.set_state('collecting','objects')
         app=Application(self.tmp.name,'test-only');archived=app.runs['persisted'];self.assertEqual(archived.state,'recovery_required');self.assertEqual(archived.tasks,[])
         with self.assertRaises(ValueError):archived.answer('old','approve')
+    def test_events_without_callback_and_closed_task_cancellation(self):
+        cfg=load();r=Run(cfg,{},Path(self.tmp.name)/'events');self.server.app.runs[r.id]=r
+        t=r.add_task('preflight',{});claimed=self.request('/api/agent/next?run_id=events&kinds=preflight')
+        self.assertEqual(claimed['task_id'],t['id'])
+        self.request(f"/api/agent/tasks/{t['id']}/event",{'type':'progress','detail':'read existing controller'})
+        snap=self.request('/api/runs/events')
+        self.assertEqual(snap['activities']['preflight']['detail'],'read existing controller')
+        self.assertTrue(any(e['kind']=='worker_event' for e in snap['events']))
+        t['status']='failed'
+        self.assertTrue(self.request(f"/api/agent/tasks/{t['id']}/heartbeat",{})['cancel_requested'])
+        self.request(f"/api/agent/tasks/{t['id']}/event",{'type':'stop_ack','feedback':'test fixture only'})
+        self.assertEqual(r.events[-1]['kind'],'stop_ack')
+
     def test_real_requires_photos(self):
         import yaml
         cfg=load(ROOT/'config.example.yaml');cfg['mode']='real'
