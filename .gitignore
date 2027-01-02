@@ -46,3 +46,12 @@ __pycache__/
 /v3/runs/
 /v3_runs/
 /v3/**/access.token
+
+# v5 local inputs and outputs
+/v5/data/
+/v5/runs/
+/v5/logs/
+/v5/outputs/
+/v5/external/
+/v5/regions/
+/v5/adaptive/out/

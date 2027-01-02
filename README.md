@@ -1,6 +1,14 @@
+# AutoCollect v5
+
+[跨本体工具和运行说明](v5/README.md) · [智能体提示词](v5/prompts/) · [验收标准](v5/ACCEPTANCE.md) · [UR5e 计时与问题记录](v5/results/README.md)
+
+UR5e 实机诊断完成。两场 overview 均未配准，绿盘与橙钮未通过方位覆盖验收。Franka 与越疆完成离线流程验证。真机运行需要独立配置本体适配器。
+
+---
+
 # AutoCollect v3
 
-当前版本：[v3 GUI、配置和agent流程](v3/README.md)。支持5/15/25cm物体层、60/40背景配额、3–5分钟规划预算、两种控制配置、0.7rad/s上限、独立轨迹审核与采集中断交互。
+历史版本：[v3 GUI、配置和agent流程](v3/README.md)。支持5/15/25cm物体层、60/40背景配额、3–5分钟规划预算、两种控制配置、0.7rad/s上限、独立轨迹审核与采集中断交互。
 
 ```bash
 cd v3

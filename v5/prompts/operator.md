@@ -1,0 +1,1 @@
+The clearance_event must originate from the onsite operator after the object arm has parked. Wait for actual removal of target objects, unchanged fixtures and departure from the workspace. Never impersonate the operator or infer clearance from a timer or the startup declaration.

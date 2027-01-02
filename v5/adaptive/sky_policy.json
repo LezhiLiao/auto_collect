@@ -1,0 +1,8 @@
+{
+ "phase":"lighting","role":"illumination_only","use_for_reconstruction":false,
+ "exposure_prior_us":32,"exposures_us":[32,125,10000],
+ "selection":{"max_views":26,"reserve_views":3,"fine_directions":100000,"directions":8192,"min_parallax_deg":3.0,"pixel_margin":10,
+ "min_separation_m":0.10,"desired_coverage":1.0,"min_redundant_coverage":0.65,
+ "redundancy_weight":0.38,"elevation_weight":2.0,"max_candidate_checks":100},
+ "max_sampling_passes":1
+}
